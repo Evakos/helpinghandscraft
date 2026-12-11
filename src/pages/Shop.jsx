@@ -22,7 +22,7 @@ const Shop = () => {
       setError(null);
       try {
         const params = {
-          per_page: 12,
+          per_page: 24,
           page: currentPage,
         };
         if (currentCategory) params.category = currentCategory;
@@ -41,8 +41,8 @@ const Shop = () => {
 
     const fetchCategories = async () => {
       try {
-        const data = await getCategories();
-        setCategories(data);
+        const data = await getCategories({ per_page: 100 });
+        setCategories(data.filter((c) => c.count > 0).sort((a, b) => b.count - a.count));
       } catch (err) {
         console.error('Failed to load categories:', err);
       }
@@ -80,7 +80,7 @@ const Shop = () => {
       <div className="shop-header">
         <p className="section-label">Browse</p>
         <h1>Our Shop</h1>
-        <p>Handcrafted items and quality supplies, curated with care</p>
+        <p>Craft and art supplies from the brands makers trust</p>
       </div>
 
       <div className="shop-controls">
@@ -108,7 +108,7 @@ const Shop = () => {
               className={`cat-filter ${currentCategory === cat.id.toString() ? 'active' : ''}`}
               onClick={() => handleCategoryChange(cat.id)}
             >
-              {cat.name}
+              {cat.name} <span className="cat-count">{cat.count}</span>
             </button>
           ))}
         </div>
@@ -138,15 +138,17 @@ const Shop = () => {
 
         {totalPages > 1 && (
           <div className="pagination">
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-              <button
-                key={page}
-                className={`page-btn ${page === currentPage ? 'active' : ''}`}
-                onClick={() => handlePageChange(page)}
-              >
-                {page}
-              </button>
-            ))}
+            <button className="page-btn" disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)}>Previous</button>
+            {[1, ...Array.from({ length: 5 }, (_, i) => currentPage - 2 + i), totalPages]
+              .filter((p, i, all) => p >= 1 && p <= totalPages && all.indexOf(p) === i)
+              .sort((a, b) => a - b)
+              .map((page, i, list) => (
+                <span key={page} className="page-slot">
+                  {i > 0 && page - list[i - 1] > 1 && <span className="page-gap">…</span>}
+                  <button className={`page-btn ${page === currentPage ? 'active' : ''}`} onClick={() => handlePageChange(page)}>{page}</button>
+                </span>
+              ))}
+            <button className="page-btn" disabled={currentPage === totalPages} onClick={() => handlePageChange(currentPage + 1)}>Next</button>
           </div>
         )}
       </div>

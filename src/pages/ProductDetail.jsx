@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Minus, Plus, Check, ShoppingBag, Truck } from 'lucide-react';
 import { getProductBySlug } from '../api/woocommerce';
 import { useCart } from '../context/CartContext';
+import ProductImage from '../components/ProductImage';
 import './ProductDetail.css';
 
 const ProductDetail = () => {
@@ -54,7 +55,6 @@ const ProductDetail = () => {
   }
 
   const images = product.images || [];
-  const currentImage = images[selectedImage]?.src || 'https://via.placeholder.com/600';
   const price = parseFloat(product.price).toFixed(2);
   const regularPrice = product.regular_price ? parseFloat(product.regular_price).toFixed(2) : null;
   const onSale = product.on_sale;
@@ -67,7 +67,7 @@ const ProductDetail = () => {
         <div className="product-detail-content">
           <div className="product-gallery">
             <div className="main-image">
-              <img src={currentImage} alt={product.name} />
+              <ProductImage product={product} src={images[selectedImage]?.src} />
             </div>
             {images.length > 1 && (
               <div className="gallery-thumbnails">

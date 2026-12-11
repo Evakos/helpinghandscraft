@@ -212,3 +212,9 @@
   .shop-controls { padding: 0 1rem; }
   .shop-content { padding: 0 1rem 3rem; }
 }
+
+/* Category counts, and compact pagination for a large catalogue */
+.cat-count { opacity: 0.55; font-size: 0.85em; margin-left: 4px; }
+.page-slot { display: inline-flex; align-items: center; gap: 6px; }
+.page-gap { padding: 0 2px; opacity: 0.5; }
+.page-btn:disabled { opacity: 0.35; cursor: default; }
