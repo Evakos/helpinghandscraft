@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import heartHands from '../assets/heart-hands.png';
-import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight } from 'lucide-react';
+import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote } from 'lucide-react';
 import { getProducts, getCategories } from '../api/woocommerce';
 import ProductCard from '../components/ProductCard';
 import SkeletonCard from '../components/SkeletonCard';
@@ -69,6 +69,10 @@ const TearFilters = () => (
 const Hero = ({ children }) => {
   const sunRef = useRef(null);
   const tileRefs = useRef([]);
+  // Which icon and colour each tile shows. Each time a ray of the wheel crosses a tile, it moves on to the next
+  // icon and colour in the list, so they travel round the tiles as the wheel turns.
+  const [look, setLook] = useState(() => FLOATERS.map((_, i) => i));
+  const lit = useRef(FLOATERS.map(() => false));
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -85,6 +89,13 @@ const Hero = ({ children }) => {
           glow = Math.max(glow, Math.exp(-(d * d) / (2 * GLOW_SPREAD_DEGREES ** 2)));
         }
         el.style.setProperty('--glow', glow.toFixed(3));
+        // A ray of the wheel crosses each tile every 10 degrees of turn (about every 4 seconds): swap then.
+        const step = Math.floor((turn - FLOATERS[i].angle) / 10);
+        if (lit.current[i] === false) lit.current[i] = step;
+        else if (step !== lit.current[i]) {
+          lit.current[i] = step;
+          setLook((prev) => prev.map((v, j) => (j === i ? (v + 1) % FLOATERS.length : v)));
+        }
       });
       frame = requestAnimationFrame(tick);
     };
@@ -121,16 +132,19 @@ const Hero = ({ children }) => {
           <circle r="52" className="sun-disc" />
         </svg>
         <span className="hero-sun-mark"><img src={heartHands} alt="" /></span>
-        {FLOATERS.map(({ Icon, tint, x, y, size, rot, dur, delay }, i) => (
-          <span
-            key={i}
-            ref={(el) => { tileRefs.current[i] = el; }}
-            className={`float-tile float-tile--${tint}`}
-            style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2, '--rot': `${rot}deg`, '--dur': `${dur}s`, '--delay': `${delay}s` }}
-          >
-            <Icon size={size * 0.46} strokeWidth={1.6} />
-          </span>
-        ))}
+        {FLOATERS.map(({ x, y, size, rot, dur, delay }, i) => {
+          const { Icon, tint } = FLOATERS[look[i]];
+          return (
+            <span
+              key={i}
+              ref={(el) => { tileRefs.current[i] = el; }}
+              className={`float-tile float-tile--${tint}`}
+              style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2, '--rot': `${rot}deg`, '--dur': `${dur}s`, '--delay': `${delay}s` }}
+            >
+              <Icon key={look[i]} className="float-tile-icon" size={size * 0.46} strokeWidth={1.6} />
+            </span>
+          );
+        })}
         <div className="hero-tag">
           <strong>Handmade with love</strong>
           <span>curated craft supplies</span>
@@ -142,6 +156,19 @@ const Hero = ({ children }) => {
 };
 
 const CATEGORY_ICONS = [Scissors, Paintbrush, Palette, Ruler, Flower2, Pencil, Gem, Heart];
+// The launch range, in this order, each with its own icon. A category only shows once it has products.
+// Any gaps are filled by the next biggest categories, so the grid never looks empty.
+const LAUNCH_CATEGORIES = [
+  { slug: 'art-supplies', Icon: Palette },
+  { slug: 'paints', Icon: Paintbrush },
+  { slug: 'brushes-and-tools', Icon: Scissors },
+  { slug: 'paper-and-card', Icon: StickyNote },
+  { slug: 'embellishments', Icon: Gem },
+  { slug: 'wooden-shapes-and-blanks', Icon: Shapes },
+  { slug: 'stamps-and-stamping', Icon: Stamp },
+  { slug: 'gifts-and-bundles', Icon: Gift },
+];
+const launchIcon = (slug) => LAUNCH_CATEGORIES.find((c) => c.slug === slug)?.Icon;
 const CATEGORY_TINTS = ['blush', 'sky', 'sage', 'butter', 'lilac', 'blush', 'sky', 'sage'];
 
 const Home = () => {
@@ -158,11 +185,10 @@ const Home = () => {
           getCategories({ per_page: 100 }),
         ]);
         setFeaturedProducts(productsData);
-        // Sort categories by product count (most popular first) and take top 8
-        const sorted = [...categoriesData]
-          .filter(cat => cat.count > 0)
-          .sort((a, b) => b.count - a.count)
-          .slice(0, 8);
+                const withProducts = categoriesData.filter(cat => cat.count > 0);
+        const launch = LAUNCH_CATEGORIES.map(l => withProducts.find(c => c.slug === l.slug)).filter(Boolean);
+        const rest = withProducts.filter(c => !launch.includes(c)).sort((a, b) => b.count - a.count);
+        const sorted = [...launch, ...rest].slice(0, 8);
         setCategories(sorted);
       } catch (err) {
         setError('Could not load products. Please check your WooCommerce API connection.');
@@ -202,7 +228,7 @@ const Home = () => {
             </div>
             <div className="categories-grid">
               {categories.map((cat, i) => {
-                const Icon = CATEGORY_ICONS[i % CATEGORY_ICONS.length];
+                const Icon = launchIcon(cat.slug) || CATEGORY_ICONS[i % CATEGORY_ICONS.length];
                 return (
                   <Link key={cat.id} to={`/shop?category=${cat.id}`} className={`category-card category-card--${CATEGORY_TINTS[i % CATEGORY_TINTS.length]}`}>
                     <span className="category-card-icon"><Icon size={22} strokeWidth={1.6} /></span>
