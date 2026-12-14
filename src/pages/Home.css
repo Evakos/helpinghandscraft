@@ -392,7 +392,7 @@
 .category-card--blush { --icon-bg: #d0468a; }
 .category-card--sky { --icon-bg: #2b86a3; }
 .category-card--sage { --icon-bg: #3f8f6b; }
-.category-card--butter { --icon-bg: #c98a12; }
+.category-card--butter { --icon-bg: #a8730a; }
 .category-card--lilac { --icon-bg: #6c5fb8; }
 .category-card:hover .category-card-icon { transform: rotate(-6deg); }
 
