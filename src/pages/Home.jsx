@@ -76,10 +76,33 @@ const Hero = ({ children }) => {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const t0 = performance.now();
+    // The wheel turns faster as the pointer gets closer to it, up to MAX_SPEED times its normal speed, and eases
+    // back down as the pointer moves away. Touch screens have no hover, so they keep the normal speed.
+    const MAX_SPEED = 6;
+    const REACH = 2.2; // how far out (in wheel radii) the pointer starts to have an effect
+    let pointer = null;
+    const onMove = (e) => { pointer = { x: e.clientX, y: e.clientY }; };
+    const onLeave = () => { pointer = null; };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+    let last = performance.now();
+    let turn = 0;
+    let speed = 1;
     let frame;
     const tick = (now) => {
-      const turn = ((now - t0) / 1000) * (360 / SUN_TURN_SECONDS);
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      let target = 1;
+      const svg = sunRef.current?.ownerSVGElement;
+      if (pointer && svg) {
+        const r = svg.getBoundingClientRect();
+        const radius = Math.max(r.width, r.height) / 2;
+        const dist = Math.hypot(pointer.x - (r.left + r.width / 2), pointer.y - (r.top + r.height / 2));
+        const near = Math.max(0, 1 - dist / (radius * REACH));
+        target = 1 + (MAX_SPEED - 1) * near * near;
+      }
+      speed += (target - speed) * Math.min(1, dt * 2.5); // smooth speeding up and slowing down
+      turn += dt * speed * (360 / SUN_TURN_SECONDS);
       sunRef.current?.setAttribute('transform', `rotate(${turn % 360})`);
       tileRefs.current.forEach((el, i) => {
         if (!el) return;
@@ -100,7 +123,11 @@ const Hero = ({ children }) => {
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+    };
   }, []);
 
   return (
