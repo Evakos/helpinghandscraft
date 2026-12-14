@@ -46,7 +46,7 @@ function SiteLayout() {
 
 // The public site stays on the Coming Soon page. Visiting any page with ?preview=<key> once switches the full shop on for this browser
 // (and ?preview=off switches it off again). This hides the shop, it is not a security measure.
-const PREVIEW_KEY = 'hhc-preview';
+const PREVIEW_KEY = 'hhc-preview-v2'; // renamed 2026-12-14 so browsers unlocked with the old key are locked again
 function previewEnabled() {
   try {
     const q = new URLSearchParams(window.location.search).get('preview');
