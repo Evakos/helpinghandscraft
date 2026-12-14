@@ -28,6 +28,14 @@ function minorToMajor(value, minorUnit) {
   return (num / 10 ** minorUnit).toString();
 }
 
+// WooCommerce sends names with HTML entities still in them (&amp; for &, &#8211; for an en dash). Turn them back into text.
+export const decodeEntities = (str) => {
+  if (!str || !str.includes('&')) return str || '';
+  const el = document.createElement('textarea');
+  el.innerHTML = str;
+  return el.value;
+};
+
 // Normalise a Store API product into the shape the app already renders, so the
 // rest of the components keep working unchanged.
 function mapProduct(p) {
@@ -38,7 +46,7 @@ function mapProduct(p) {
 
   return {
     id: p.id,
-    name: p.name,
+    name: decodeEntities(p.name),
     slug: p.slug,
     type: p.type,
     permalink: p.permalink,
@@ -56,7 +64,7 @@ function mapProduct(p) {
     in_stock: Boolean(p.is_in_stock),
     categories: (p.categories || []).map((c) => ({
       id: c.id,
-      name: c.name,
+      name: decodeEntities(c.name),
       slug: c.slug,
     })),
   };
@@ -110,7 +118,7 @@ export const getCategories = async (params = {}) => {
     const { data } = await storeApi.get('/products/categories', { params });
     return data.map((c) => ({
       id: c.id,
-      name: c.name,
+      name: decodeEntities(c.name),
       slug: c.slug,
       count: c.count,
       parent: c.parent,

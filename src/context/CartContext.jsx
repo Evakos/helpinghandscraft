@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
-import { WC_DOMAIN, WC_STORE, formatPrice } from '../api/woocommerce';
+import { WC_DOMAIN, WC_STORE, formatPrice, decodeEntities } from '../api/woocommerce';
 
 const CartContext = createContext();
 
@@ -26,7 +26,7 @@ export const CartProvider = ({ children }) => {
       const symbol = totals.currency_symbol || '£';
       const minorUnit = totals.currency_minor_unit ?? 2;
       setCurrency({ symbol, minorUnit });
-      setItems(data.items || []);
+      setItems((data.items || []).map((it) => ({ ...it, name: decodeEntities(it.name) })));
       setCount(data.items_count || 0);
       setTotal(formatPrice(totals.total_price, minorUnit, symbol));
     } catch {
