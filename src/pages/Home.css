@@ -250,10 +250,12 @@
   50% { transform: translateY(-12px) rotate(calc(var(--rot, 0deg) * -0.6)); }
 }
 
+/* Sits just outside the wheel, below and to the right, with a small pointer back up towards it like a tooltip. */
 .hero-tag {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: -2.5rem;
+  bottom: -2rem;
+  z-index: 3;
   background: var(--ink);
   color: #f2f8fa;
   border-radius: 12px;
@@ -266,6 +268,22 @@
 
 .hero-tag strong { font-size: 0.86rem; font-weight: 700; }
 .hero-tag span { font-size: 0.72rem; color: #c9dde3; }
+
+.hero-tag::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 1.4rem;
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  transform: rotate(45deg);
+  border-radius: 2px 0 0 0;
+}
+
+@media (max-width: 700px) {
+  .hero-tag { right: 0.5rem; bottom: -2.25rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .float-tile { animation: none; transform: rotate(var(--rot, 0deg)); }
