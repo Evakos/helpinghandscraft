@@ -233,7 +233,11 @@ const Home = () => {
                 return (
                   <Link key={cat.id} to={`/shop?category=${cat.id}`} className={`category-card category-card--${CATEGORY_TINTS[i % CATEGORY_TINTS.length]}`}>
                     <span className="category-card-icon"><Icon size={22} strokeWidth={1.6} /></span>
-                    <span className="category-name">{cat.name}</span>
+                    <span className="category-text">
+                      <span className="category-name">{cat.name}</span>
+                      <span className="category-count">{cat.count} {cat.count === 1 ? 'product' : 'products'}</span>
+                    </span>
+                    <ArrowRight className="category-arrow" size={18} strokeWidth={1.8} aria-hidden="true" />
                   </Link>
                 );
               })}
