@@ -1,0 +1,34 @@
+{
+  "ssh_host": "root@138.201.254.101",
+  "ssh_key": "~/.ssh/hetzner_evakos_main",
+  "container_match": "eu-helpinghandscraft_wordpress",
+
+  "pricing": {
+    "use_rrp": true,
+    "rrp_factor": 1.0,
+    "trade_includes_vat": false,
+    "vat_rate": 0.2,
+    "markup_on_trade": 2.0,
+    "round_to_99": true,
+    "warn_below_margin": 0.3
+  },
+
+  "max_images_per_product": 3,
+  "publish_matched": true,
+  "create_new_as": "draft",
+
+  "columns": {
+    "code": ["code", "sku", "product code", "item code", "item no", "item number", "article", "article number", "stock code", "part number", "ref"],
+    "ean": ["ean", "barcode", "ean13", "gtin", "upc", "ean code"],
+    "name": ["name", "title", "description", "product name", "product description", "item description", "short description"],
+    "description": ["long description", "full description", "web description", "details", "product details", "copy"],
+    "rrp": ["rrp", "srp", "retail price", "rrp inc vat", "rrp (inc vat)", "rrp inc. vat", "recommended retail price"],
+    "trade": ["trade", "trade price", "cost", "cost price", "wholesale", "wholesale price", "unit price", "price", "net price", "trade ex vat"],
+    "stock": ["stock", "qty", "quantity", "free stock", "stock level", "available", "availability", "in stock"],
+    "category": ["category", "department", "range", "product group", "group", "sub category", "subcategory"],
+    "brand": ["brand", "manufacturer", "make"],
+    "images": ["image", "image url", "image 1", "image1", "main image", "images", "picture", "photo", "image link"]
+  },
+
+  "category_map": {}
+}
