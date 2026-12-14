@@ -377,14 +377,24 @@
 .category-card-icon {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
-  background: #fff;
+  border-radius: 8px;
+  background: var(--icon-bg, var(--ink));
+  color: #ffffff;
   border: 2px solid var(--ink);
+  transition: transform 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
+
+/* A deeper version of each card's colour behind a white icon, so the icon stands out from the pastel card. */
+.category-card--blush { --icon-bg: #d0468a; }
+.category-card--sky { --icon-bg: #2b86a3; }
+.category-card--sage { --icon-bg: #3f8f6b; }
+.category-card--butter { --icon-bg: #c98a12; }
+.category-card--lilac { --icon-bg: #6c5fb8; }
+.category-card:hover .category-card-icon { transform: rotate(-6deg); }
 
 .category-name {
   font-family: 'Cormorant Garamond', Georgia, serif;
