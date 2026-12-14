@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import heartHands from '../assets/heart-hands.png';
-import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote } from 'lucide-react';
+import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote, Puzzle } from 'lucide-react';
 import { getProducts, getCategories } from '../api/woocommerce';
 import ProductCard from '../components/ProductCard';
 import SkeletonCard from '../components/SkeletonCard';
@@ -165,6 +165,7 @@ const LAUNCH_CATEGORIES = [
   { slug: 'paper-and-card', Icon: StickyNote },
   { slug: 'embellishments', Icon: Gem },
   { slug: 'wooden-shapes-and-blanks', Icon: Shapes },
+  { slug: 'kids-craft-kits', Icon: Puzzle },
   { slug: 'stamps-and-stamping', Icon: Stamp },
   { slug: 'gifts-and-bundles', Icon: Gift },
 ];
