@@ -113,6 +113,11 @@ export const getProductBySlug = async (slugOrId) => {
   }
 };
 
+export const getBrands = async () => {
+  const { data } = await storeApi.get('/products/brands');
+  return data.map((b) => ({ id: b.id, name: decodeEntities(b.name), slug: b.slug, count: b.count }));
+};
+
 export const getCategories = async (params = {}) => {
   try {
     const { data } = await storeApi.get('/products/categories', { params });

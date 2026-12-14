@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X } from 'lucide-react';
-import { getProductsPage, getCategories } from '../api/woocommerce';
+import { getProductsPage, getCategories, getBrands } from '../api/woocommerce';
 import ProductCard from '../components/ProductCard';
 import './Shop.css';
 
@@ -25,6 +25,7 @@ const Shop = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [brands, setBrands] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [totalPages, setTotalPages] = useState(1);
@@ -33,6 +34,8 @@ const Shop = () => {
 
   const currentPage = parseInt(searchParams.get('page')) || 1;
   const selectedCats = (searchParams.get('category') || '').split(',').filter(Boolean);
+  const selectedBrands = (searchParams.get('brand') || '').split(',').filter(Boolean);
+  const brandKey = selectedBrands.join(',');
   const priceBand = searchParams.get('price') || '';
   const inStockOnly = searchParams.get('instock') === '1';
   const sortId = searchParams.get('sort') || '';
@@ -43,6 +46,9 @@ const Shop = () => {
     getCategories({ per_page: 100 })
       .then((data) => setCategories(data.filter((c) => c.count > 0).sort((a, b) => b.count - a.count)))
       .catch((err) => console.error('Failed to load categories:', err));
+    getBrands()
+      .then((data) => setBrands(data.filter((b) => b.count > 0).sort((a, b) => a.name.localeCompare(b.name))))
+      .catch((err) => console.error('Failed to load brands:', err));
   }, []);
 
   useEffect(() => {
@@ -53,6 +59,7 @@ const Shop = () => {
         const sort = SORTS.find((s) => s.id === sortId) || SORTS[0];
         const params = { per_page: 24, page: currentPage, orderby: sort.orderby, order: sort.order };
         if (catKey) { params.category = catKey; params.category_operator = 'in'; }
+        if (brandKey) params.brand = brandKey;
         if (searchQuery) params.search = searchQuery;
         if (inStockOnly) params['stock_status[]'] = 'instock';
         const band = PRICE_BANDS.find((b) => b.id === priceBand);
@@ -71,7 +78,7 @@ const Shop = () => {
       }
     };
     fetchProducts();
-  }, [currentPage, catKey, priceBand, inStockOnly, sortId, searchQuery]);
+  }, [currentPage, catKey, brandKey, priceBand, inStockOnly, sortId, searchQuery]);
 
   // Every filter change goes back to page 1 and keeps the other filters.
   const update = (changes) => {
@@ -85,6 +92,12 @@ const Shop = () => {
     const key = id.toString();
     const next = selectedCats.includes(key) ? selectedCats.filter((c) => c !== key) : [...selectedCats, key];
     update({ category: next.join(',') });
+  };
+
+  const toggleBrand = (id) => {
+    const key = id.toString();
+    const next = selectedBrands.includes(key) ? selectedBrands.filter((b) => b !== key) : [...selectedBrands, key];
+    update({ brand: next.join(',') });
   };
 
   const handleSearch = (e) => {
@@ -101,10 +114,12 @@ const Shop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const brandName = (id) => brands.find((b) => b.id.toString() === id)?.name || 'Brand';
   const catName = (id) => categories.find((c) => c.id.toString() === id)?.name || 'Category';
   const chips = [
     ...(searchQuery ? [{ label: `“${searchQuery}”`, clear: () => update({ search: '' }) }] : []),
     ...selectedCats.map((id) => ({ label: catName(id), clear: () => toggleCategory(id) })),
+    ...selectedBrands.map((id) => ({ label: brandName(id), clear: () => toggleBrand(id) })),
     ...(priceBand ? [{ label: PRICE_BANDS.find((b) => b.id === priceBand)?.label, clear: () => update({ price: '' }) }] : []),
     ...(inStockOnly ? [{ label: 'In stock', clear: () => update({ instock: '' }) }] : []),
   ];
@@ -141,6 +156,19 @@ const Shop = () => {
               </label>
             ))}
           </fieldset>
+
+          {brands.length > 0 && (
+            <fieldset className="filter-group">
+              <legend>Brand</legend>
+              {brands.map((b) => (
+                <label key={b.id} className="filter-option">
+                  <input type="checkbox" checked={selectedBrands.includes(b.id.toString())} onChange={() => toggleBrand(b.id)} />
+                  <span className="filter-label">{b.name}</span>
+                  <span className="filter-count">{b.count}</span>
+                </label>
+              ))}
+            </fieldset>
+          )}
 
           <fieldset className="filter-group">
             <legend>Price</legend>

@@ -1,7 +1,7 @@
 .product-card {
   background: #ffffff;
   border: 2px solid #3b3c6a;
-  border-radius: 14px;
+  border-radius: 10px;
   box-shadow: 5px 5px 0 #3b3c6a;
   overflow: hidden;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -94,10 +94,10 @@
   background: #d0468a;
   color: #ffffff;
   border: 2px solid #3b3c6a;
-  border-radius: 10px;
+  border-radius: 7px;
   padding: 0.6rem 1rem;
   font-family: 'Lato', sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
@@ -117,4 +117,4 @@
   box-shadow: 0 0 0 #3b3c6a;
 }
 
-.product-card-out { margin: 0; font-family: 'Lato', sans-serif; font-size: 0.9rem; color: #3b3c6a; opacity: 0.6; }
+.product-card-out { margin: 0; font-family: 'Lato', sans-serif; font-size: 1.02rem; color: #3b3c6a; opacity: 0.6; }
