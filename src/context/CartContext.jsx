@@ -12,6 +12,7 @@ export const CartProvider = ({ children }) => {
   const [items, setItems] = useState([]);
   const [count, setCount] = useState(0);
   const [total, setTotal] = useState('£0.00');
+  const [subtotal, setSubtotal] = useState(0);
   const [currency, setCurrency] = useState({ symbol: '£', minorUnit: 2 });
   const [loading, setLoading] = useState(false);
   const addIframe = useRef(null);
@@ -29,6 +30,7 @@ export const CartProvider = ({ children }) => {
       setItems((data.items || []).map((it) => ({ ...it, name: decodeEntities(it.name) })));
       setCount(data.items_count || 0);
       setTotal(formatPrice(totals.total_price, minorUnit, symbol));
+      setSubtotal(Number(totals.total_items || 0) / 10 ** minorUnit);
     } catch {
       // The cart fetch can fail silently; items may still have been added.
     }
@@ -101,6 +103,7 @@ export const CartProvider = ({ children }) => {
     items,
     count,
     total,
+    subtotal,
     currency,
     loading,
     addToCart,

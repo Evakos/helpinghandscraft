@@ -307,3 +307,30 @@
   .cart-item { flex-wrap: wrap; }
   .cart-item-info { flex-basis: calc(100% - 110px); }
 }
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.98rem;
+  padding: 0.45rem 0;
+  color: var(--muted);
+}
+
+.cart-free { margin: 1rem 0 1.25rem; }
+.cart-free .cart-delivery { margin-bottom: 0.6rem; }
+.cart-free strong { color: var(--ink); }
+
+.cart-free-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(59, 60, 106, 0.12);
+  overflow: hidden;
+}
+
+.cart-free-bar span {
+  display: block;
+  height: 100%;
+  background: #3f8f6b;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Minus, Plus, X, ShoppingBag, ArrowRight, ArrowLeft, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../api/woocommerce';
+import { FREE_DELIVERY_OVER, deliveryFor } from '../shipping';
 import './Cart.css';
 
 // Cart items carry the backend permalink; keep shoppers on this site by using its slug.
@@ -11,7 +12,10 @@ const productPath = (item) => {
 };
 
 const Cart = () => {
-  const { items, total, currency, loading, removeFromCart, updateQuantity, checkoutUrl } = useCart();
+  const { items, subtotal, currency, loading, removeFromCart, updateQuantity, checkoutUrl } = useCart();
+  const gbp = (n) => `${currency.symbol}${n.toFixed(2)}`;
+  const delivery = deliveryFor(subtotal);
+  const toFree = Math.max(0, FREE_DELIVERY_OVER - subtotal);
 
   const itemPrice = (item) =>
     formatPrice(item.prices?.price, currency.minorUnit, currency.symbol);
@@ -87,11 +91,19 @@ const Cart = () => {
 
         <aside className="cart-summary">
           <h2>Order summary</h2>
+          <div className="cart-line"><span>Subtotal</span><span>{gbp(subtotal)}</span></div>
+          <div className="cart-line"><span>UK delivery</span><span>{delivery === 0 ? 'Free' : gbp(delivery)}</span></div>
           <div className="cart-total">
             <span>Total</span>
-            <span className="total-amount">{total}</span>
+            <span className="total-amount">{gbp(subtotal + delivery)}</span>
           </div>
-          <p className="cart-delivery"><Truck size={17} /> Free UK delivery on orders over £30</p>
+          <div className="cart-free">
+            <p className="cart-delivery">
+              <Truck size={17} />
+              {toFree > 0 ? <span>Spend <strong>{gbp(toFree)}</strong> more for free UK delivery</span> : <span><strong>Free UK delivery</strong> on this order</span>}
+            </p>
+            <div className="cart-free-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, (subtotal / FREE_DELIVERY_OVER) * 100)}%` }} /></div>
+          </div>
           <a href={checkoutUrl} className="cart-btn cart-btn--wide">Checkout <ArrowRight size={16} /></a>
           <Link to="/shop" className="continue-shopping"><ArrowLeft size={15} /> Continue shopping</Link>
         </aside>
