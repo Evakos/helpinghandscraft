@@ -10,11 +10,13 @@ const Footer = () => {
           <p>Art and craft supplies from brands makers trust, delivered across the UK. Free delivery on orders over £30.</p>
         </div>
         <div className="footer-section">
-          <h4>Navigate</h4>
-          <a href="/">Home</a>
-          <a href="/shop">Shop</a>
+          <h4>Shop</h4>
+          <a href="/shop">All supplies</a>
+          <a href="/about">About us</a>
+        </div>
+        <div className="footer-section">
+          <h4>Help</h4>
           <a href="/delivery">Delivery</a>
-          <a href="/about">About</a>
           <a href="/contact">Contact</a>
         </div>
         <div className="footer-section">

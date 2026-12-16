@@ -49,14 +49,11 @@ const Navbar = () => {
     fetchMenu();
   }, []);
 
-  // Default menu: three links either side of the logo. Used when the shop's own menu is not available.
+  // Default menu, used when the shop's own menu is not available. Delivery, Contact and the newsletter live in the footer.
   const defaultItems = [
     { title: 'Home', to: '/' },
     { title: 'Shop', to: '/shop' },
     { title: 'About us', to: '/about' },
-    { title: 'Delivery', to: '/delivery' },
-    { title: 'Contact', to: '/contact' },
-    { title: 'Newsletter', to: { pathname: '/', hash: '#newsletter' } },
   ];
 
   const items = menuItems.length > 0 ? menuItems : defaultItems;
@@ -88,7 +85,7 @@ const Navbar = () => {
   return (
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar-top">
-        Handcrafted with love. Free UK delivery on orders over £30
+        Free UK delivery on orders over £30
       </div>
       <div className="navbar-container">
         <button
