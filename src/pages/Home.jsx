@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import heartHands from '../assets/heart-hands.png';
-import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote, Puzzle } from 'lucide-react';
+import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote, Puzzle, Play, BadgeCheck } from 'lucide-react';
 import { getProducts, getCategories } from '../api/woocommerce';
 import ProductCard from '../components/ProductCard';
 import SkeletonCard from '../components/SkeletonCard';
@@ -135,15 +135,16 @@ const Hero = ({ children }) => {
     <TearFilters />
     <div className="hero-inner">
       <div className="hero-copy">
-        <span className="hero-pill"><Heart size={12} strokeWidth={2} fill="#d0468a" color="#d0468a" /> Curated craft supplies</span>
-        <h1>Craft supplies for every maker.</h1>
-        <p className="hero-lede">Handcrafted with love: unique creations and quality supplies for every maker, every project, every occasion.</p>
+        <span className="hero-pill"><Heart size={12} strokeWidth={2} fill="#d0468a" color="#d0468a" /> Art &amp; craft supplies, UK</span>
+        <h1>Art and craft supplies for every maker.</h1>
+        <p className="hero-lede">Paints, pencils, markers, paper, wooden blanks and craft kits from Faber-Castell, Copic, Marabu, Artiste and more, delivered across the UK.</p>
         <div className="hero-actions">
           <Link to="/shop" className="btn btn--solid">Browse the shop <ArrowRight size={16} strokeWidth={2} /></Link>
           <a href="#categories" className="btn btn--outline">Shop by category</a>
         </div>
         <ul className="hero-points">
           <li><Truck size={16} strokeWidth={1.75} /> Free UK delivery over £30</li>
+          <li><BadgeCheck size={16} strokeWidth={1.75} /> Brands makers trust</li>
           <li><Heart size={16} strokeWidth={1.75} /> Handpicked with care</li>
         </ul>
         {children}
@@ -173,8 +174,8 @@ const Hero = ({ children }) => {
           );
         })}
         <div className="hero-tag">
-          <strong>Handmade with love</strong>
-          <span>curated craft supplies</span>
+          <strong>Free UK delivery</strong>
+          <span>on orders over £30</span>
         </div>
       </div>
     </div>
@@ -199,6 +200,24 @@ const LAUNCH_CATEGORIES = [
 const launchIcon = (slug) => LAUNCH_CATEGORIES.find((c) => c.slug === slug)?.Icon;
 const CATEGORY_TINTS = ['blush', 'sky', 'sage', 'butter', 'lilac', 'blush', 'sky', 'sage'];
 
+// Homepage video of someone crafting. Leave HOME_VIDEO empty to show the placeholder frame; set it to an .mp4 path (and
+// HOME_VIDEO_POSTER to a still) once the footage exists. It plays muted and looped, like a moving photo.
+const HOME_VIDEO = '';
+const HOME_VIDEO_POSTER = '';
+
+const HomeVideo = () => (
+  <figure className="home-video">
+    {HOME_VIDEO ? (
+      <video src={HOME_VIDEO} poster={HOME_VIDEO_POSTER || undefined} autoPlay muted loop playsInline preload="metadata" aria-label="Hands crafting with supplies from our shop" />
+    ) : (
+      <div className="home-video-placeholder" role="img" aria-label="Video placeholder: hands crafting">
+        <span className="home-video-play"><Play size={26} strokeWidth={1.75} fill="currentColor" /></span>
+        <span className="home-video-note">Video placeholder: hands crafting</span>
+      </div>
+    )}
+  </figure>
+);
+
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -209,7 +228,7 @@ const Home = () => {
     const fetchData = async () => {
       try {
         const [productsData, categoriesData] = await Promise.all([
-          getProducts({ per_page: 8 }),
+          getProducts({ per_page: 8, featured: true }).then((f) => (f.length >= 4 ? f : getProducts({ per_page: 8 }))),
           getCategories({ per_page: 100 }),
         ]);
         setFeaturedProducts(productsData);
@@ -249,8 +268,8 @@ const Home = () => {
           <section className="section" id="categories">
             <div className="section-head">
               <div>
-                <h2>Shop by category</h2>
-                <p>Find exactly what you need from our curated collections.</p>
+                <h2>Shop craft supplies by category</h2>
+                <p>Art supplies, paints, brushes, paper and card, wooden shapes, embellishments and kids' craft kits.</p>
               </div>
               <Link to="/shop" className="section-link">View all <ArrowRight size={15} strokeWidth={2} /></Link>
             </div>
@@ -276,8 +295,8 @@ const Home = () => {
         <section className="section">
           <div className="section-head">
             <div>
-              <h2>Featured products</h2>
-              <p>Our handpicked selection of the finest craft supplies.</p>
+              <h2>Popular with our makers</h2>
+              <p>The supplies and kits our customers come back for.</p>
             </div>
             <Link to="/shop" className="section-link">View all <ArrowRight size={15} strokeWidth={2} /></Link>
           </div>
@@ -308,8 +327,8 @@ const Home = () => {
         <div className="why-grid">
           <div className="why-card">
             <span className="why-icon why-icon--blush"><Heart size={20} strokeWidth={1.75} /></span>
-            <h3>Handcrafted with love</h3>
-            <p>Unique creations and quality supplies for every maker, every project, every occasion.</p>
+            <h3>Brands makers trust</h3>
+            <p>Quality supplies from Faber-Castell, Copic, Marabu, Permaset, Artiste and more.</p>
           </div>
           <div className="why-card">
             <span className="why-icon why-icon--butter"><Sparkles size={20} strokeWidth={1.75} /></span>
@@ -324,30 +343,22 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ─── Studio Section ─── */}
+      {/* ─── Get making: video ─── */}
       <section className="studio-section">
         <div className="studio-content">
           <div className="studio-text">
-            <p className="section-label">Our Studio</p>
+            <p className="section-label">Get making</p>
             <div className="section-divider" style={{ margin: '0 0 1rem' }} />
-            <h2>Made with Care</h2>
+            <h2>Everything you need to start your next project</h2>
             <p>
-              Every product in our collection is thoughtfully curated to inspire your next creation. 
-              From essential tools to unique embellishments, we believe in the beauty of handmade.
+              Whether you paint, draw, print, stitch or make with the kids, you'll find the supplies here: artists' pencils and
+              markers, acrylic, watercolour and screen printing paints, sketch and mixed media pads, wooden letters and shapes,
+              and ready-to-go craft kits.
             </p>
-            <p>
-              Whether you're a seasoned maker or just beginning your creative journey, 
-              Helping Hands Craft is here to support you with quality supplies and a 
-              community that celebrates the art of making.
-            </p>
+            <p>Every order over £30 ships free across the UK.</p>
+            <Link to="/shop" className="btn btn--solid studio-cta">Shop all supplies <ArrowRight size={16} strokeWidth={2} /></Link>
           </div>
-          <div className="studio-mosaic" aria-hidden="true">
-            {FLOATERS.slice(0, 6).map(({ Icon, tint }, i) => (
-              <span key={i} className={`mosaic-tile float-tile--${tint}`}>
-                <Icon size={34} strokeWidth={1.5} />
-              </span>
-            ))}
-          </div>
+          <HomeVideo />
         </div>
       </section>
 
