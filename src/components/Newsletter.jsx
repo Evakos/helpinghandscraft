@@ -46,8 +46,8 @@ const Newsletter = () => {
           required
           disabled={status === 'loading'}
         />
-        <button type="submit" className="newsletter-btn" disabled={status === 'loading'} aria-label="Sign up">
-          {status === 'loading' ? '…' : <ArrowRight size={18} strokeWidth={2} />}
+        <button type="submit" className="newsletter-btn" disabled={status === 'loading'}>
+          {status === 'loading' ? 'Signing up…' : <>Sign up <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" /></>}
         </button>
       </form>
       {message && <p className={`newsletter-message newsletter-message--${status}`}>{message}</p>}
