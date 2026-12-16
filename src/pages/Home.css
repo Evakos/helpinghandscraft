@@ -446,6 +446,35 @@
   padding: 1rem 2rem 5rem;
 }
 
+.brand-row {
+  max-width: 75rem;
+  margin: 3rem auto 0;
+  padding: 2rem 2rem 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem 4rem;
+  border-top: 1px solid rgba(59, 60, 106, 0.1);
+}
+
+.brand-row img {
+  display: block;
+  width: auto;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.brand-row li:hover img { opacity: 1; }
+
+@media (max-width: 768px) {
+  .brand-row { gap: 1.75rem 2.5rem; padding: 1.5rem 1rem 0; }
+  .brand-row img { transform: scale(0.8); }
+}
+
 .why-grid {
   max-width: 75rem;
   margin: 0 auto;
