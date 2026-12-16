@@ -10,6 +10,8 @@ import Cart from './pages/Cart';
 import ComingSoon from './pages/ComingSoon';
 import { About, Delivery, Contact, Account } from './pages/Info';
 import { Terms, Returns, Privacy } from './pages/Legal';
+import Checkout from './pages/Checkout';
+import OrderReceived from './pages/OrderReceived';
 import './App.css';
 
 // Scroll to a #section when a link points at one (for example the Newsletter link in the nav).
@@ -34,6 +36,8 @@ function SiteLayout() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:slug" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order-received" element={<OrderReceived />} />
           <Route path="/about" element={<About />} />
           <Route path="/delivery" element={<Delivery />} />
           <Route path="/contact" element={<Contact />} />

@@ -6,8 +6,9 @@ const CartContext = createContext();
 // The cart lives in WooCommerce, not in localStorage. Add to cart loads a
 // hidden iframe on WC_DOMAIN to set the WooCommerce session cookies, then the
 // Store API (/wp-json/wc/store/v1/cart) is read with credentials so the cart
-// stays in sync. Checkout is the WooCommerce checkout page. This mirrors the
-// Orlik and Alor headless setup.
+// stays in sync. Writes (quantity, remove, delivery address, checkout) send the
+// Store API Nonce, which is read from every response. Checkout is our own page
+// (/checkout) posting to the Store API.
 export const CartProvider = ({ children }) => {
   const [items, setItems] = useState([]);
   const [count, setCount] = useState(0);
@@ -15,26 +16,59 @@ export const CartProvider = ({ children }) => {
   const [subtotal, setSubtotal] = useState(0);
   const [currency, setCurrency] = useState({ symbol: '£', minorUnit: 2 });
   const [loading, setLoading] = useState(false);
+  const [cart, setCart] = useState(null);
+  const nonceRef = useRef('');
   const addIframe = useRef(null);
   const [addUrl, setAddUrl] = useState(null);
 
-  const fetchCart = useCallback(async () => {
-    try {
-      const res = await fetch(`${WC_STORE}/cart`, { credentials: 'include' });
-      if (!res.ok) return;
-      const data = await res.json();
-      const totals = data.totals || {};
+  const applyCart = useCallback((data) => {
+    if (!data || !data.totals) return;
+    setCart(data);
+    const totals = data.totals || {};
       const symbol = totals.currency_symbol || '£';
       const minorUnit = totals.currency_minor_unit ?? 2;
       setCurrency({ symbol, minorUnit });
       setItems((data.items || []).map((it) => ({ ...it, name: decodeEntities(it.name) })));
       setCount(data.items_count || 0);
       setTotal(formatPrice(totals.total_price, minorUnit, symbol));
-      setSubtotal(Number(totals.total_items || 0) / 10 ** minorUnit);
+    setSubtotal(Number(totals.total_items || 0) / 10 ** minorUnit);
+  }, []);
+
+  const fetchCart = useCallback(async () => {
+    try {
+      const res = await fetch(`${WC_STORE}/cart`, { credentials: 'include' });
+      const nonce = res.headers.get('Nonce');
+      if (nonce) nonceRef.current = nonce;
+      if (!res.ok) return null;
+      const data = await res.json();
+      applyCart(data);
+      return data;
     } catch {
       // The cart fetch can fail silently; items may still have been added.
+      return null;
     }
-  }, []);
+  }, [applyCart]);
+
+  // POST to the Store API with the current nonce. Throws an Error carrying the API's message on failure.
+  const storePost = useCallback(async (path, body) => {
+    if (!nonceRef.current) await fetchCart();
+    const res = await fetch(`${WC_STORE}${path}`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', Nonce: nonceRef.current },
+      body: JSON.stringify(body),
+    });
+    const nonce = res.headers.get('Nonce');
+    if (nonce) nonceRef.current = nonce;
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(decodeEntities(String(data.message || 'Something went wrong. Please try again.').replace(/<[^>]*>/g, '')));
+      err.code = data.code;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }, [fetchCart]);
 
   useEffect(() => {
     // fetchCart is async: its setState calls happen after `await`, so this is
@@ -66,32 +100,20 @@ export const CartProvider = ({ children }) => {
 
   const removeFromCart = useCallback(async (itemKey) => {
     try {
-      await fetch(`${WC_STORE}/cart/remove-item`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: itemKey }),
-      });
-      await fetchCart();
+      applyCart(await storePost('/cart/remove-item', { key: itemKey }));
     } catch {
-      // Silently fail; the live cart stays authoritative.
+      await fetchCart();
     }
-  }, [fetchCart]);
+  }, [storePost, applyCart, fetchCart]);
 
   const updateQuantity = useCallback(async (itemKey, quantity) => {
     const qty = Math.max(1, quantity);
     try {
-      await fetch(`${WC_STORE}/cart/update-item`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: itemKey, quantity: qty }),
-      });
-      await fetchCart();
+      applyCart(await storePost('/cart/update-item', { key: itemKey, quantity: qty }));
     } catch {
-      // Silently fail.
+      await fetchCart();
     }
-  }, [fetchCart]);
+  }, [storePost, applyCart, fetchCart]);
 
   const clearCart = useCallback(() => {
     setItems([]);
@@ -111,7 +133,10 @@ export const CartProvider = ({ children }) => {
     updateQuantity,
     clearCart,
     refreshCart: fetchCart,
-    checkoutUrl: `${WC_DOMAIN}/checkout/`,
+    cart,
+    applyCart,
+    storePost,
+    checkoutUrl: '/checkout',
   };
 
   return (

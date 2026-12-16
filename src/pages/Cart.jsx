@@ -106,7 +106,7 @@ const Cart = () => {
             </p>
             <div className="cart-free-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, (subtotal / FREE_DELIVERY_OVER) * 100)}%` }} /></div>
           </div>
-          <a href={checkoutUrl} className="cart-btn cart-btn--wide">Checkout <ArrowRight size={16} /></a>
+          <Link to={checkoutUrl} className="cart-btn cart-btn--wide">Checkout <ArrowRight size={16} /></Link>
           <Link to="/shop" className="continue-shopping"><ArrowLeft size={15} /> Continue shopping</Link>
         </aside>
       </div>

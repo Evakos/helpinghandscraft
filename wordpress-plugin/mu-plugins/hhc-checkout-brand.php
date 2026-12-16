@@ -9,6 +9,8 @@ const HHC_STOREFRONT = 'https://helpinghandscraft.co.uk';
 add_action('template_redirect', function () {
 	if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) return;
 	if (function_exists('is_cart') && is_cart()) { wp_redirect(HHC_STOREFRONT . '/cart', 302); exit; }
+	// Checkout now happens on the storefront (/checkout, via the Store API). The order-received and order-pay pages stay here.
+	if (function_exists('is_checkout') && is_checkout() && !is_wc_endpoint_url()) { wp_redirect(HHC_STOREFRONT . '/checkout', 302); exit; }
 	if (function_exists('is_shop') && is_shop()) { wp_redirect(HHC_STOREFRONT . '/shop', 302); exit; }
 	if (is_front_page()) { wp_redirect(HHC_STOREFRONT . '/', 302); exit; }
 });
