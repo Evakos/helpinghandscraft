@@ -204,6 +204,11 @@
 
 .co-pay {
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-decoration: none;
   padding: 0.95rem 1rem;
   border: 2px solid #3b3c6a;
   border-radius: var(--radius-sm);
@@ -329,4 +334,23 @@
   .co-review-label { width: auto; }
   .co-review-value { flex-basis: 100%; order: 3; }
   .co-review-row button { margin-left: auto; }
+}
+
+/* Basket page: same frame as the checkout. Rows sit inside one card instead of being cards themselves. */
+.cart-list { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.cart-list .cart-item {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 1rem 0;
+  margin: 0;
+}
+.cart-list .cart-item + .cart-item { border-top: 1px solid rgba(59, 60, 106, 0.12); }
+.co-layout--cart .co-summary .co-pay { margin-top: 1.25rem; }
+.co-layout--cart .co-summary h2 { margin-bottom: 0.6rem; }
+
+@media (max-width: 860px) {
+  .co-layout--cart { grid-template-areas: 'main' 'summary'; }
+  .co-layout--cart .co-summary { padding: 1.15rem; }
 }
