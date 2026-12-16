@@ -1,17 +1,23 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import heartHands from '../assets/heart-hands.png';
-import faberCastell from '../assets/brands/faber-castell.png';
+import faberCastell from '../assets/brands/faber-castell.svg';
 import copic from '../assets/brands/copic.svg';
 import marabu from '../assets/brands/marabu.svg';
 import papermania from '../assets/brands/papermania.png';
+import artiste from '../assets/brands/artiste.png';
+import anitas from '../assets/brands/anitas.png';
+import xcut from '../assets/brands/xcut.png';
 
-// Brands in the range, shown as a quiet row of logos under the "Brands makers trust" card. Heights even out their different shapes.
+// Brands in the range, scrolling in an endless strip under the "Brands makers trust" card. Heights even out their different shapes.
 const BRAND_LOGOS = [
-  { name: 'Faber-Castell', src: faberCastell, h: 44 },
-  { name: 'Copic', src: copic, h: 30 },
-  { name: 'Marabu', src: marabu, h: 26 },
-  { name: 'docrafts Papermania', src: papermania, h: 46 },
+  { name: 'Faber-Castell', src: faberCastell, h: 42 },
+  { name: 'Copic', src: copic, h: 28 },
+  { name: 'docrafts Artiste', src: artiste, h: 58 },
+  { name: 'Marabu', src: marabu, h: 24 },
+  { name: 'docrafts Papermania', src: papermania, h: 44 },
+  { name: 'Xcut', src: xcut, h: 46 },
+  { name: "docrafts Anita's", src: anitas, h: 54 },
 ];
 import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote, Puzzle, BadgeCheck } from 'lucide-react';
 import { getProducts, getCategories, getProductsByTag } from '../api/woocommerce';
@@ -359,11 +365,15 @@ const Home = () => {
             <p>Free delivery to the UK on <strong>orders over £30</strong>.</p>
           </div>
         </div>
-        <ul className="brand-row" aria-label="Brands in the shop">
-          {BRAND_LOGOS.map((b) => (
-            <li key={b.name}><img src={b.src} alt={b.name} style={{ height: b.h }} loading="lazy" /></li>
-          ))}
-        </ul>
+        <div className="brand-marquee" aria-label="Brands in the shop">
+          <ul className="brand-track">
+            {[...BRAND_LOGOS, ...BRAND_LOGOS].map((b, i) => (
+              <li key={i} aria-hidden={i >= BRAND_LOGOS.length || undefined}>
+                <img src={b.src} alt={i < BRAND_LOGOS.length ? b.name : ''} style={{ height: b.h }} loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </div>
         <p className="brand-note">Alongside the big brands, we like to support British makers, and we're always looking for British-made supplies to add to the shop.</p>
       </section>
 
