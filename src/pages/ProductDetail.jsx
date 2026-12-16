@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, Minus, Plus, Check, ShoppingBag, Truck } from 'lucide-react';
+import { ArrowLeft, Minus, Plus, Check, ShoppingBag, Truck, Smile } from 'lucide-react';
 import { getProductBySlug } from '../api/woocommerce';
 import { useCart } from '../context/CartContext';
 import ProductImage from '../components/ProductImage';
@@ -160,7 +160,7 @@ const ProductDetail = () => {
               </div>
               {inCart(product.id) > 0 && (
                 <p className="pd-in-basket">
-                  <Check size={16} /> {inCart(product.id)} in your basket · <Link to="/cart">View basket</Link>
+                  <Smile size={17} /> {inCart(product.id)} in your basket · <Link to="/cart">View basket</Link>
                 </p>
               )}
               </>

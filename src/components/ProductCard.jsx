@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Check } from 'lucide-react';
+import { ShoppingBag, Smile } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import ProductImage from './ProductImage';
 import './ProductCard.css';
@@ -32,7 +32,7 @@ const ProductCard = ({ product }) => {
         {product.in_stock ? (
           inBasket ? (
             <Link to="/cart" className="add-to-cart-btn add-to-cart-btn--added">
-              <Check size={16} />
+              <Smile size={17} />
               In your basket
             </Link>
           ) : (
