@@ -4,6 +4,12 @@
    Fonts: Cormorant Garamond (headings) / Lato (body)
 */
 
+/* Corner rounding, used everywhere: --radius for cards and panels, --radius-sm for buttons and form fields. */
+:root {
+  --radius: 8px;
+  --radius-sm: 6px;
+}
+
 *,
 *::before,
 *::after {

@@ -28,10 +28,10 @@ add_action('wp_head', function () {
 	.hhc-brand img { height: 40px; width: auto; }
 	.hhc-back { font-size: 0.9rem; }
 	h1, h2, h3, .wp-block-post-title { font-family: 'Cormorant Garamond', Georgia, serif !important; color: #3b3c6a; }
-	.wc-block-components-button:not(.is-link), .wp-element-button, button.button { background: #3b3c6a !important; color: #fff !important; border-radius: 999px !important; font-family: 'Lato', sans-serif !important; font-weight: 700 !important; }
+	.wc-block-components-button:not(.is-link), .wp-element-button, button.button { background: #3b3c6a !important; color: #fff !important; border-radius: 6px !important; font-family: 'Lato', sans-serif !important; font-weight: 700 !important; }
 	.wc-block-components-button:not(.is-link):hover { background: #d0468a !important; }
-	.wc-block-components-text-input input, .wc-block-components-combobox input, .wc-blocks-components-select select { border-radius: 10px !important; border-color: rgba(59,60,106,0.35) !important; }
-	.wc-block-checkout__sidebar, .wc-block-components-order-summary { background: #fff; border-radius: 14px; }
+	.wc-block-components-text-input input, .wc-block-components-combobox input, .wc-blocks-components-select select { border-radius: 6px !important; border-color: rgba(59,60,106,0.35) !important; }
+	.wc-block-checkout__sidebar, .wc-block-components-order-summary { background: #fff; border-radius: 8px; }
 	a { color: #3b3c6a; }
 	.hhc-foot { text-align: center; font-size: 0.85rem; color: #6b6c8f; padding: 2.5rem 1rem; }
 	</style>

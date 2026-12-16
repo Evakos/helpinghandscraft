@@ -22,7 +22,7 @@
 .info-icon {
   width: 60px;
   height: 60px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   border: 2px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
   display: inline-flex;
