@@ -10,7 +10,7 @@
   margin: 0 auto;
   padding: 3.5rem 2rem 0;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1.4fr;
   gap: 3rem;
 }
 
@@ -28,7 +28,8 @@
   max-width: 320px;
 }
 
-.footer-section h4 {
+.footer-section h4,
+.newsletter h4 {
   font-family: 'Lato', sans-serif;
   font-size: 0.9rem;
   font-weight: 700;

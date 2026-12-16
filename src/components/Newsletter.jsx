@@ -1,87 +1,57 @@
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import './Newsletter.css';
 
+// Small email sign-up that sits in the footer. Email only, no name.
 const Newsletter = () => {
   const [email, setEmail] = useState('');
-  const [name, setName] = useState('');
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [message, setMessage] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
     if (!email) return;
-    
     setStatus('loading');
     setMessage('');
-    
     try {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, name }),
+        body: JSON.stringify({ email }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || 'Something went wrong');
       setStatus('success');
-      setMessage('Thank you for subscribing! Check your inbox for a confirmation email.');
+      setMessage('Thank you. Please check your inbox to confirm.');
       setEmail('');
-      setName('');
     } catch (error) {
       setStatus('error');
-      const errorMsg = error.message || 'Something went wrong. Please try again.';
-      setMessage(errorMsg);
+      setMessage(error.message || 'Something went wrong. Please try again.');
     }
   };
 
   return (
-    <section className="newsletter-section" id="newsletter">
-      <div className="newsletter-container">
-        <div className="newsletter-content">
-          <p className="newsletter-label">Stay in Touch</p>
-          <div className="newsletter-divider" />
-          <h2 className="newsletter-title">Join Our Newsletter</h2>
-          <p className="newsletter-description">
-            Be the first to know about new arrivals and offers.
-          </p>
-          
-          <form className="newsletter-form" onSubmit={handleSubmit}>
-            <div className="newsletter-inputs">
-              <input
-                type="text"
-                placeholder="Your name (optional)"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="newsletter-input newsletter-input--name"
-                disabled={status === 'loading'}
-              />
-              <input
-                type="email"
-                placeholder="Your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="newsletter-input newsletter-input--email"
-                required
-                disabled={status === 'loading'}
-              />
-            </div>
-            <button
-              type="submit"
-              className="newsletter-btn"
-              disabled={status === 'loading'}
-            >
-              {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
-            </button>
-          </form>
-          
-          {message && (
-            <p className={`newsletter-message newsletter-message--${status}`}>
-              {message}
-            </p>
-          )}
-        </div>
-      </div>
-    </section>
+    <div className="newsletter" id="newsletter">
+      <h4>Newsletter</h4>
+      <p className="newsletter-description">New arrivals and offers, now and then.</p>
+      <form className="newsletter-form" onSubmit={handleSubmit}>
+        <label htmlFor="newsletter-email" className="visually-hidden">Email address</label>
+        <input
+          id="newsletter-email"
+          type="email"
+          placeholder="Your email address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="newsletter-input"
+          required
+          disabled={status === 'loading'}
+        />
+        <button type="submit" className="newsletter-btn" disabled={status === 'loading'} aria-label="Sign up">
+          {status === 'loading' ? '…' : <ArrowRight size={18} strokeWidth={2} />}
+        </button>
+      </form>
+      {message && <p className={`newsletter-message newsletter-message--${status}`}>{message}</p>}
+    </div>
   );
 };
 
