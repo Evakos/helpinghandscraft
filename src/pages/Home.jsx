@@ -95,7 +95,8 @@ const SunWheel = ({ children }) => {
     const MAX_SPEED = 6;
     const REACH = 2.2; // how far out (in wheel radii) the pointer starts to have an effect
     let pointer = null;
-    const onMove = (e) => { pointer = { x: e.clientX, y: e.clientY }; };
+    let rect = null; // the wheel's position, measured at most once per frame and only while the pointer moves
+    const onMove = (e) => { pointer = { x: e.clientX, y: e.clientY }; rect = null; };
     const onLeave = () => { pointer = null; };
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
@@ -107,9 +108,10 @@ const SunWheel = ({ children }) => {
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
       let target = 1;
-      const svg = sunRef.current?.ownerSVGElement;
+      const svg = sunRef.current;
       if (pointer && svg) {
-        const r = svg.getBoundingClientRect();
+        if (!rect) rect = svg.getBoundingClientRect();
+        const r = rect;
         const radius = Math.max(r.width, r.height) / 2;
         const dist = Math.hypot(pointer.x - (r.left + r.width / 2), pointer.y - (r.top + r.height / 2));
         const near = Math.max(0, 1 - dist / (radius * REACH));
@@ -117,7 +119,7 @@ const SunWheel = ({ children }) => {
       }
       speed += (target - speed) * Math.min(1, dt * 2.5); // smooth speeding up and slowing down
       turn += dt * speed * (360 / SUN_TURN_SECONDS);
-      sunRef.current?.setAttribute('transform', `rotate(${turn % 360})`);
+      if (sunRef.current) sunRef.current.style.transform = `rotate(${(turn % 360).toFixed(2)}deg)`;
       tileRefs.current.forEach((el, i) => {
         if (!el) return;
         let glow = 0;
@@ -125,7 +127,8 @@ const SunWheel = ({ children }) => {
           const d = ((((a + turn - FLOATERS[i].angle) % 360) + 540) % 360) - 180;
           glow = Math.max(glow, Math.exp(-(d * d) / (2 * GLOW_SPREAD_DEGREES ** 2)));
         }
-        el.style.setProperty('--glow', glow.toFixed(3));
+        const g = glow.toFixed(2);
+        if (el.dataset.glow !== g) { el.dataset.glow = g; el.style.setProperty('--glow', g); }
         // A ray of the wheel crosses each tile every 10 degrees of turn (about every 4 seconds): swap then.
         const step = Math.floor((turn - FLOATERS[i].angle) / 10);
         if (lit.current[i] === false) lit.current[i] = step;
@@ -134,10 +137,17 @@ const SunWheel = ({ children }) => {
           setLook((prev) => prev.map((v, j) => (j === i ? (v + 1) % FLOATERS.length : v)));
         }
       });
-      frame = requestAnimationFrame(tick);
+      if (running) frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
+    // Only run while the wheel is on screen.
+    let running = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) { running = true; last = performance.now(); frame = requestAnimationFrame(tick); }
+      else if (!entry.isIntersecting && running) { running = false; cancelAnimationFrame(frame); }
+    });
+    if (sunRef.current) observer.observe(sunRef.current);
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerleave', onLeave);
@@ -146,8 +156,8 @@ const SunWheel = ({ children }) => {
 
   return (
     <div className="hero-visual" aria-hidden="true">
-        <svg viewBox="-100 -100 200 200" className="sun">
-          <g ref={sunRef} className="sun-spin">
+        <svg ref={sunRef} viewBox="-100 -100 200 200" className="sun">
+          <g className="sun-spin">
             {SUN_RAYS.map((r, i) => (
               <line key={i} x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} strokeWidth={r.w} />
             ))}

@@ -166,6 +166,7 @@
 /* Visual: the logo's sunburst, with the craft ideas floating round its ring */
 .hero-visual {
   position: relative;
+  contain: layout style;
   width: 100%;
   max-width: 540px;
   aspect-ratio: 1;
@@ -178,6 +179,9 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  /* Turned with a CSS transform on its own layer, so the rest of the page is never repainted or reflowed by it. */
+  will-change: transform;
+  transform-origin: 50% 50%;
 }
 
 .sun line {
