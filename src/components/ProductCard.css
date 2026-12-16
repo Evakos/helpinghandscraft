@@ -134,3 +134,24 @@
   padding: 0.3rem 0.55rem;
   border-radius: 4px;
 }
+
+/* Phones: two cards per row, so tighten the card. */
+@media (max-width: 520px) {
+  .product-card { box-shadow: 3px 3px 0 #3b3c6a; border-radius: 8px; }
+  .product-card-body { padding: 0.7rem 0.75rem 0.85rem; gap: 0.4rem; }
+  .product-card-title { font-size: 0.92rem; }
+  .product-card-price { font-size: 0.95rem; }
+  .product-card-out { font-size: 0.9rem; }
+  .add-to-cart-btn { padding: 0.5rem 0.4rem; font-size: 0.84rem; gap: 0.35rem; box-shadow: 2px 2px 0 #3b3c6a; }
+  .product-card-badge { left: 0.4rem; top: 0.4rem; font-size: 0.58rem; padding: 0.22rem 0.4rem; }
+}
+
+/* Touch screens: no hover shift or zoom, which otherwise sticks after a tap. */
+@media (hover: none) {
+  .product-card:hover { transform: none; box-shadow: 5px 5px 0 #3b3c6a; }
+  .product-card:hover::after { transform: scaleX(0); }
+  .product-card:hover .product-card-image img { transform: none; }
+}
+@media (hover: none) and (max-width: 520px) {
+  .product-card:hover { box-shadow: 3px 3px 0 #3b3c6a; }
+}

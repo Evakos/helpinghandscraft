@@ -69,3 +69,8 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: #b9d6dd;
 }
+
+/* iPhones zoom into any form field under 16px when it is tapped; keep fields at 16px on small screens. */
+@media (max-width: 960px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+}
