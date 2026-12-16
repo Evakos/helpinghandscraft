@@ -118,3 +118,19 @@
 }
 
 .product-card-out { margin: 0; font-family: 'Lato', sans-serif; font-size: 1.02rem; color: #3b3c6a; opacity: 0.6; }
+
+.product-card-image { position: relative; }
+
+.product-card-badge {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.6rem;
+  background: #3b3c6a;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+}

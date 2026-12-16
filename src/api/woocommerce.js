@@ -62,6 +62,8 @@ function mapProduct(p) {
     description: p.description || '',
     stock_status: p.is_in_stock ? 'instock' : 'outofstock',
     in_stock: Boolean(p.is_in_stock),
+    // Only products tagged made-in-britain, after checking the maker's own country-of-origin evidence.
+    madeInBritain: (p.tags || []).some((t) => t.slug === 'made-in-britain'),
     categories: (p.categories || []).map((c) => ({
       id: c.id,
       name: decodeEntities(c.name),
@@ -135,3 +137,11 @@ export const getCategories = async (params = {}) => {
 };
 
 export default storeApi;
+
+// Products with a given tag slug (the Store API filters tags by ID, so look the ID up first). Empty if the tag has no products.
+export const getProductsByTag = async (slug, params = {}) => {
+  const { data: tags } = await storeApi.get('/products/tags', { params: { per_page: 100 } });
+  const tag = tags.find((t) => t.slug === slug);
+  if (!tag || !tag.count) return [];
+  return getProducts({ ...params, tag: tag.id });
+};

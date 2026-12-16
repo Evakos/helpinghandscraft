@@ -14,7 +14,7 @@ const BRAND_LOGOS = [
   { name: 'docrafts Papermania', src: papermania, h: 46 },
 ];
 import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote, Puzzle, BadgeCheck } from 'lucide-react';
-import { getProducts, getCategories } from '../api/woocommerce';
+import { getProducts, getCategories, getProductsByTag } from '../api/woocommerce';
 import ProductCard from '../components/ProductCard';
 import SkeletonCard from '../components/SkeletonCard';
 import './Home.css';
@@ -223,6 +223,7 @@ const CATEGORY_TINTS = ['blush', 'sky', 'sage', 'butter', 'lilac', 'blush', 'sky
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [british, setBritish] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -247,6 +248,8 @@ const Home = () => {
       }
     };
     fetchData();
+    // The Made in Britain row only appears once enough products carry the tag.
+    getProductsByTag('made-in-britain', { per_page: 8 }).then(setBritish).catch(() => setBritish([]));
   }, []);
 
   if (error) {
@@ -322,6 +325,19 @@ const Home = () => {
             }
           </div>
         </section>
+        {british.length >= 4 && (
+          <section className="section">
+            <div className="section-head">
+              <div>
+                <h2>Made in Britain</h2>
+                <p>Supplies from British manufacturers, stocked alongside the big brands.</p>
+              </div>
+            </div>
+            <div className="products-grid">
+              {british.map((product) => <ProductCard key={product.id} product={product} />)}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* ─── Why shop here ─── */}

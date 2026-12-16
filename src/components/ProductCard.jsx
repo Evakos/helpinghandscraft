@@ -13,6 +13,7 @@ const ProductCard = ({ product }) => {
     <div className="product-card">
       <Link to={`/product/${product.slug || product.id}`} className="product-card-image">
         <ProductImage product={product} loading="lazy" />
+        {product.madeInBritain && <span className="product-card-badge">Made in Britain</span>}
       </Link>
       <div className="product-card-body">
         <Link to={`/product/${product.slug || product.id}`} className="product-card-title">
