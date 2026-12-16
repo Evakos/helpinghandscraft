@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Minus, Plus, Check, ShoppingBag, Truck } from 'lucide-react';
 import { getProductBySlug } from '../api/woocommerce';
 import { useCart } from '../context/CartContext';
@@ -45,7 +45,12 @@ const ProductDetail = () => {
     return <div className="product-detail-loading">Loading product</div>;
   }
 
-  if (error || !product) {
+  // Old shop URLs for products we no longer stock land here: send them to the shop.
+  if (!error && !product) {
+    return <Navigate to="/shop" replace />;
+  }
+
+  if (error) {
     return (
       <div className="product-detail-error">
         <p>{error || 'Product not found.'}</p>

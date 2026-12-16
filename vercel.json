@@ -15,9 +15,1039 @@
   ],
   "redirects": [
     {
+      "source": "/shipping-returns",
+      "destination": "/delivery",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/my-account/:path*",
+      "destination": "/account",
+      "permanent": true
+    },
+    {
+      "source": "/my-account",
+      "destination": "/account",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/:path*",
+      "destination": "/cart",
+      "permanent": true
+    },
+    {
+      "source": "/checkout",
+      "destination": "/cart",
+      "permanent": true
+    },
+    {
+      "source": "/wishlist",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product-tag/:path*",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/crafts-supplies/crafting-kits/simply-make-craft-kits",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
       "source": "/product-category/:path*",
       "destination": "/shop",
-      "permanent": false
+      "permanent": true
+    },
+    {
+      "source": "/product/papercraft-world-tiger-suitable-for-lamp",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/papercraft-world-standing-lion",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-stitch-l100-sewing-machine",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-die-cutting-and-embossing-machine",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/jelly-wax-clear-1-kg-pack",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/papercraft-world-white-sitting-cat",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-foilpress-machine",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/intro-into-painted-cork-coasters-kit",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/a4-rainbow-paper-80gsm-60-assorted-sheets-strong",
+      "destination": "/shop?category=22",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-multi-media-patchwork-die-fabric-strips",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-resin-jewellery-kit",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/mug-decoration-kit-2pk-simply-make",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/karl-box",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/tulip-tie-dye-kit-5-colour-pack",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/rainbow-wood-stains-by-tiny-land",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-needle-felting-christmas-dog",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-sequin-art-kit-rainbow-unicorn",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/soy-candle-making-kit-4pk-simply-make-concrete-tealights",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/winsor-newton-smooth-surface-cartridge-heavy-weight-drawing-sketching-paper-pad-a4-220gsm",
+      "destination": "/shop?category=22",
+      "permanent": true
+    },
+    {
+      "source": "/product/collectable-rubber-stamp-storage-case-santoro-queenie-65-84",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-needle-felting-kit-christmas-fox",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/limited-edition-111th-anniversary-tin-of-36-polychromos-artists-pencils",
+      "destination": "/shop?category=32",
+      "permanent": true
+    },
+    {
+      "source": "/product/silicone-candle-mould-3d-diy-owl",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/bead-loom-kit-giant",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/door-stop-kit-simply-make-owl",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-pro-machine-gobal",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/intro-into-crepe-paper-flowers-kit",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/papercraft-world-teddy-bear-suitable-for-lamp",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/needle-felting-kit-simply-make-ice-skating-bear",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-merry-christmas-light-up-garland-kit",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/superior-solid-watercolour-paint-set-42-pans",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/peak-dale-seagrass-stool-kit",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/glass-etching-cream-80g-2",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/cork-sheet-3mm-size-a4-210-x-297mm",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/candle-mould-silicon-release-oil-30ml",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/spectrum-noir-sparkle-liquid-ink-30ml-crystal-clear-3pc",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/threaders-snap-fastener-tool-kit",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/reeves-cotton-canvas",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/reevescanvasboard",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-embossing-kit-copper-angel",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-needle-felting-kit-christmas-stocking",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/winsor-newton-professional-watercolour-compact-set-of-14-half-pans",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-string-art-kit-christmas-tree",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/paraffin-wax-pellets-58-60-for-candle-making-1-kg",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/soap-making-kit",
+      "destination": "/product/organic-soap-making-kit",
+      "permanent": true
+    },
+    {
+      "source": "/product/make-your-own-3d-decoration-bare-basics-medium-wooden-house",
+      "destination": "/product/make-your-own-3d-decoration-bare-basics-wooden-house",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-christmas-diamond-art-kit-christmas-tree",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/house-of-crafts-mosaic-house-number",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/acrylic-paint-set-12pk-12ml",
+      "destination": "/product/acrylic-paint-set-24pk-12ml",
+      "permanent": true
+    },
+    {
+      "source": "/product/create-christmas-30pcs-mini-gingerbread-men-natural",
+      "destination": "/product/create-christmas-12pcs-gingerbread-men-natural",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-create-a-card-metal-die-only-love",
+      "destination": "/shop?category=29",
+      "permanent": true
+    },
+    {
+      "source": "/product/remeltable-rubber-white-1kg",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/the-complete-eco-friendly-artist-oil-paint-kit",
+      "destination": "/shop?category=20",
+      "permanent": true
+    },
+    {
+      "source": "/product/liquitex-basics-acrylic-technique-wet-on-wet",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/life-casting-kit-to-cast-from-body-parts",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/matchstick-kit-dutch-windmill",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-lock-pro-overlocker-machine-uk",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/tin-of-24-polychromos-artists-pencils",
+      "destination": "/shop?category=32",
+      "permanent": true
+    },
+    {
+      "source": "/product/origami-paper-100mm-4-pk-50",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/tulip-one-step-tie-dye-kit-big-party-box",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/mod-podge-gloss-3-78-litre-1-gallon",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-crochet-father-christmas-kit",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-3d-embossing-folder-stencil-chrysanthemum",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-needle-felting-kit-dinosaurs",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
+    },
+    {
+      "source": "/product/paraffin-wax-pellets-58-60-for-candle-making-2-kg",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/artiste-glitter-acrylic",
+      "destination": "/shop?category=20",
+      "permanent": true
+    },
+    {
+      "source": "/product/threaders-cute-companions-crochet-kit-pippa-the-panda",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/marabu-do-it-spray-antique-silver",
+      "destination": "/shop?category=28",
+      "permanent": true
+    },
+    {
+      "source": "/product/teflon-embossing-tool-double-ended-no-3",
+      "destination": "/shop?category=30",
+      "permanent": true
+    },
+    {
+      "source": "/product/spectrum-noir-sparkle-liquid-ink-30ml-glitz-and-glamour-3pc",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/aquablend-by-spectrum-noir-12-pencil-set-vivid-hues",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/collectable-rubber-stamp-santoro-no-79-oh-deer",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-create-a-card-metal-die-clamshell-horizon",
+      "destination": "/shop?category=29",
+      "permanent": true
+    },
+    {
+      "source": "/product/marquetry-kit-anna",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/newplast-modelling-clay-brown-500g",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/threaders-erasable-fabric-pens-3pk",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/soap-making-kit-melt-pour-method",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/eight-small-xmas-shapes",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/professional-water-colour-bamboo-box-half-pan",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/large-paint-by-numbers-regal-tiger",
+      "destination": "/shop?category=38",
+      "permanent": true
+    },
+    {
+      "source": "/product/jute-twine-20mt",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gelly-roll-pen-white-bold-set-of-3",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/marabu-textil-painter-5pc-blister-assortment",
+      "destination": "/shop?category=31",
+      "permanent": true
+    },
+    {
+      "source": "/product/artist-palette-8-pan-flower-shape",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/glass-painting-kit-2pk-simply-make-flutes",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-embossing-folder-summer-delight",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/newplast-modelling-clay-black-500g",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/newplast-modelling-clay-green-500g",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/acetate-sheet-extra-thick-0-9mm-a3-2",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-cross-stitch-kit-tree-on-car",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/six-christmas-tree-shaped-moulds",
+      "destination": "/shop?category=17",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-sequin-craft-kit-cute-kitty",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/jumbo-chenille-stems-10pcs",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/creativity-for-kids-butterfly-necklaces",
+      "destination": "/shop?category=18",
+      "permanent": true
+    },
+    {
+      "source": "/product/decopatch-extra-small-giraffe",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/embroidery-doll-cushion-kit-santoro-the-frock",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-embossing-kit-christmas-tree",
+      "destination": "/shop?category=17",
+      "permanent": true
+    },
+    {
+      "source": "/product/natural-face-paint-kit",
+      "destination": "/shop?category=20",
+      "permanent": true
+    },
+    {
+      "source": "/product/stone-powder-casting-plaster-5-kg",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/macrame-kit-shooting-stars",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/marabu-decormatt-acryl-50ml-caribbean",
+      "destination": "/shop?category=37",
+      "permanent": true
+    },
+    {
+      "source": "/product/mod-podge-dishwasher-safe-gloss-8oz",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/beads-shades-of-purple-glass-20g",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/needle-felting-kit-simply-make-large-fox",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/winsor-newton-foundation-watercolour-brushes-short-handle-4-pack-round-35-filbert-2-flat-4",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/collectable-rubber-stamp-santoro-no-73-i-wish",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-powder-brass-75g",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-foilpress-papercraft-foil-aurora",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/limited-edition-111th-anniversary-tin-of-24-polychromos-artists-pencils",
+      "destination": "/shop?category=32",
+      "permanent": true
+    },
+    {
+      "source": "/product/marabu-do-it-spray-pearl-blue-150ml",
+      "destination": "/shop?category=28",
+      "permanent": true
+    },
+    {
+      "source": "/product/gelatos-assortment-translucent",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/dresden-decoupage-tool",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/pinerite-natural-hand-cleaner",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/bead-loom-kit-ultimate",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/colourblend-by-spectrum-noir-12-pencil-set-bold-brights",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-foilpress-expressions-large-stamp-and-die-set-letter-b",
+      "destination": "/shop?category=17",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-foilpress-expressions-large-stamp-and-die-set-letter-l",
+      "destination": "/shop?category=17",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-foilpress-expressions-large-stamp-and-die-set-letter-m",
+      "destination": "/shop?category=17",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-foilpress-stamp-die-elements-pretty-peonies-background",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/gemini-go-accessories-magnetic-shim-2-pk",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/needle-felting-kit-simply-make-swan",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
+    },
+    {
+      "source": "/product/paper-mache-craft-box-mini-assorted-6",
+      "destination": "/shop?category=28",
+      "permanent": true
+    },
+    {
+      "source": "/product/punctuation-wooden-tiles-bare-basics-icons",
+      "destination": "/shop?category=17",
+      "permanent": true
+    },
+    {
+      "source": "/product/soy-candle-making-kit-2pk-simply-make-mason-jars",
+      "destination": "/shop?category=27",
+      "permanent": true
+    },
+    {
+      "source": "/product/spectrum-noir-colorista-a6-rubber-stamp-elements-2",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/swiss-glass-engraving-needle-large-l156",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product/tin-of-60-polychromos-artists-pastels",
+      "destination": "/shop?category=32",
+      "permanent": true
+    },
+    {
+      "source": "/product/wooden-shapes-45pcs-bare-basics-houses",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/create-christmas-flat-hanging-blank-clear-acrylic-bauble",
+      "destination": "/product/create-christmas-flat-hanging-blank-clear-acrylic-star",
+      "permanent": true
+    },
+    {
+      "source": "/product/wooden-shapes-180pcs-bare-basics-mixed-wooden-shapes",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/sketch-set-12-piece-skin-tones",
+      "destination": "/product/marker-12-piece-set-skin-tones",
+      "permanent": true
+    },
+    {
+      "source": "/product/diamond-art-kit-colourful-elephant",
+      "destination": "/product/diamond-art-kit-elephant",
+      "permanent": true
+    },
+    {
+      "source": "/product/wooden-shapes-45pcs-bare-basics-wedding",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/marabu-do-it-spray-glitter-silver-150ml",
+      "destination": "/product/marabu-do-it-spray-glitter-gold-150ml",
+      "permanent": true
+    },
+    {
+      "source": "/product/adhesive-wooden-number-0-1pc",
+      "destination": "/product/adhesive-wooden-number-9-1pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-needle-felting-kit-baubles",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
+    },
+    {
+      "source": "/product/wooden-shapes-45pcs-bare-basics-celebration",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/wooden-tile-letters-200pcs",
+      "destination": "/product/adhesive-wooden-letters-200pcs",
+      "permanent": true
+    },
+    {
+      "source": "/product/plastic-fillable-baubles-2pcs-2-stars-create-christmas",
+      "destination": "/product/fillable-plastic-baubles-4pk-create-christmas",
+      "permanent": true
+    },
+    {
+      "source": "/product/wooden-shapes-45pcs-bare-basics-tropical",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/mini-wooden-led-shadow-box-house-rocking-horse",
+      "destination": "/product/mini-wooden-led-shadow-box-house-winter-stag",
+      "permanent": true
+    },
+    {
+      "source": "/product/mixed-wooden-shapes-45pcs-bare-basics-wedding",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/needle-felting-kit-simply-make-panda",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
+    },
+    {
+      "source": "/product/needle-felting-kit-simply-make-octopus",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
+    },
+    {
+      "source": "/product/needle-felting-kit-simply-make-owl",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
+    },
+    {
+      "source": "/product/bare-basics-kraft-tags-100pk",
+      "destination": "/product/kraft-tags-cord-30-pk-bare-basics",
+      "permanent": true
+    },
+    {
+      "source": "/product/cardstock-linen-cream-a4-25",
+      "destination": "/product/cardstock-linen-yellow-a4-25",
+      "permanent": true
+    },
+    {
+      "source": "/product/create-christmas-flat-hanging-blank-wooden-star",
+      "destination": "/product/create-christmas-flat-hanging-blank-clear-acrylic-star",
+      "permanent": true
+    },
+    {
+      "source": "/product/white-gift-bags-5pk-small",
+      "destination": "/product/kraft-gift-bags-5pk-small",
+      "permanent": true
+    },
+    {
+      "source": "/product/birch-oval-plaque-17-5-x-12-5cm",
+      "destination": "/product/birch-plaque-175x125mm-oval-pk-3",
+      "permanent": true
+    },
+    {
+      "source": "/product/polychromos-artists-pencils",
+      "destination": "/product/gift-box-of-36-polychromos-artists-pencils",
+      "permanent": true
+    },
+    {
+      "source": "/product/cardstock-plain-yellow-a4-25",
+      "destination": "/product/cardstock-linen-yellow-a4-25",
+      "permanent": true
+    },
+    {
+      "source": "/product/creativity-for-kids-fashion-headbands-mini-kit",
+      "destination": "/product/creativity-for-kids-fashion-headbands",
+      "permanent": true
+    },
+    {
+      "source": "/product/create-christmas-flat-hanging-blank-ceramic-star",
+      "destination": "/product/create-christmas-flat-hanging-blank-clear-acrylic-star",
+      "permanent": true
+    },
+    {
+      "source": "/product/create-christmas-wooden-shapes-30pcs-mini-snowman-natural",
+      "destination": "/product/create-christmas-wooden-shapes-30pcs-mini-snowflakes-red",
+      "permanent": true
+    },
+    {
+      "source": "/product/creative-studio-brush-flat-bristle-size-6",
+      "destination": "/product/creative-studio-brush-flat-bristle-size-14",
+      "permanent": true
+    },
+    {
+      "source": "/product/mini-paint-by-numbers-kit-unicorn",
+      "destination": "/product/mini-paint-by-numbers-kit-underwater",
+      "permanent": true
+    },
+    {
+      "source": "/product/cardstock-linen-white-a4-25",
+      "destination": "/product/cardstock-linen-yellow-a4-25",
+      "permanent": true
+    },
+    {
+      "source": "/product/plastic-fillable-baubles-2pcs-2-hearts-create-christmas",
+      "destination": "/product/fillable-plastic-baubles-4pk-create-christmas",
+      "permanent": true
+    },
+    {
+      "source": "/product/adhesive-wooden-number-1-1pc",
+      "destination": "/product/adhesive-wooden-number-9-1pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/adhesive-wooden-number-2-1pc",
+      "destination": "/product/adhesive-wooden-number-9-1pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/marker-12-piece-set-architecture-colours",
+      "destination": "/product/marker-12-piece-set-winter-colours",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-letters-1pc-bare-basics-n-silver",
+      "destination": "/product/metal-letters-1pc-bare-basics-y-silver",
+      "permanent": true
+    },
+    {
+      "source": "/product/wooden-shapes-45pcs-bare-basics-travelling",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/acrylic-oil-paint-brush-set-10pk",
+      "destination": "/product/acrylic-oil-paint-brush-set-10pk-2",
+      "permanent": true
+    },
+    {
+      "source": "/product/balsa-3-2-x-100-x-450mm-pk-5",
+      "destination": "/product/balsa-12-6-x-100-x-450mm-pk-3",
+      "permanent": true
+    },
+    {
+      "source": "/product/concrete-letter-1pc-bare-basics-q",
+      "destination": "/product/concrete-letter-1pc-bare-basics",
+      "permanent": true
+    },
+    {
+      "source": "/product/create-christmas-wooden-shapes-30pcs-mini-snowflakes-natural",
+      "destination": "/product/create-christmas-wooden-shapes-30pcs-mini-snowflakes-red",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-letters-1pc-bare-basics-g-silver",
+      "destination": "/product/metal-letters-1pc-bare-basics-y-silver",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-letters-1pc-bare-basics-z-silver",
+      "destination": "/product/metal-letters-1pc-bare-basics-y-silver",
+      "permanent": true
+    },
+    {
+      "source": "/product/comic-illustration-pen-set-greys-pk4",
+      "destination": "/product/comic-illustration-pen-set-black-pk4",
+      "permanent": true
+    },
+    {
+      "source": "/product/concrete-letter-1pc-bare-basics-f",
+      "destination": "/product/concrete-letter-1pc-bare-basics",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-letters-1pc-bare-basics-a-silver",
+      "destination": "/product/metal-letters-1pc-bare-basics-y-silver",
+      "permanent": true
+    },
+    {
+      "source": "/product/a4-creative-studio-mixed-media-pad-250gsm-30-sheets-black",
+      "destination": "/product/a4-creative-studio-mixed-media-pad-250gsm-30-sheets",
+      "permanent": true
+    },
+    {
+      "source": "/product/adhesive-wooden-number-3-1pc",
+      "destination": "/product/adhesive-wooden-number-9-1pc",
+      "permanent": true
+    },
+    {
+      "source": "/product/aqua-process-1-litre-black",
+      "destination": "/product/aqua-process-1-litre-yellow",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-sharpener-two-hole",
+      "destination": "/product/metal-sharpener-one-hole",
+      "permanent": true
+    },
+    {
+      "source": "/product/needle-felting-kit-simply-make-giraffe",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
+    },
+    {
+      "source": "/product/nesting-boxes-star-s-m-l",
+      "destination": "/product/nesting-boxes-square-s-m-l",
+      "permanent": true
+    },
+    {
+      "source": "/product/pitt-artist-pen-wallet-of-8-black",
+      "destination": "/product/pitt-artist-pen-calligraphy-wallet-of-8",
+      "permanent": true
+    },
+    {
+      "source": "/product/wooden-led-shadow-box-house-create-christmas-stag",
+      "destination": "/product/mini-wooden-led-shadow-box-house-winter-stag",
+      "permanent": true
+    },
+    {
+      "source": "/product/embroidery-kit-simply-make-unicorn",
+      "destination": "/product/embroidery-kit-simply-make-llama",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-letters-1pc-bare-basics-i-silver",
+      "destination": "/product/metal-letters-1pc-bare-basics-y-silver",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-letters-1pc-bare-basics-silver",
+      "destination": "/product/metal-letters-1pc-bare-basics-y-silver",
+      "permanent": true
+    },
+    {
+      "source": "/product/pitt-artist-pen-wallet-of-6-shonen-manga-for-drawing-boys",
+      "destination": "/product/pitt-artist-pen-wallet-of-6-shojo-manga-for-drawing-girls",
+      "permanent": true
+    },
+    {
+      "source": "/product/cushion-kit-simply-make-hearts",
+      "destination": "/product/cushion-kit-simply-make-love",
+      "permanent": true
+    },
+    {
+      "source": "/product/mini-wooden-led-shadow-box-house-snowman-presents",
+      "destination": "/product/mini-wooden-led-shadow-box-house-winter-stag",
+      "permanent": true
+    },
+    {
+      "source": "/product/mixed-wooden-shapes-45pcs-bare-basics-autumn-garden",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/needle-felting-kit-simply-make-mermaids-2",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
+    },
+    {
+      "source": "/product/permaset-aqua-glow-1-litre-green",
+      "destination": "/product/permaset-aqua-glow-1-litre-yellow",
+      "permanent": true
+    },
+    {
+      "source": "/product/creative-studio-brush-round-size-2",
+      "destination": "/product/creative-studio-brush-round-size-8",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-letters-1pc-bare-basics-d-silver",
+      "destination": "/product/metal-letters-1pc-bare-basics-y-silver",
+      "permanent": true
+    },
+    {
+      "source": "/product/mixed-wooden-shapes-45pcs-bare-basics-spring-garden",
+      "destination": "/product/mixed-wooden-shapes-45pcs-bare-basics-baby",
+      "permanent": true
+    },
+    {
+      "source": "/product/permaset-aqua-glow-1-litre-pink",
+      "destination": "/product/permaset-aqua-glow-1-litre-yellow",
+      "permanent": true
+    },
+    {
+      "source": "/product/permaset-aqua-suprcov-glow-1-ltr-magenta",
+      "destination": "/product/permaset-aqua-suprcov-glow-1-ltr-orange",
+      "permanent": true
+    },
+    {
+      "source": "/product/simply-make-punch-needle-kit-unicorn",
+      "destination": "/product/needle-felting-kit-simply-make-unicorn",
+      "permanent": true
     }
   ]
 }

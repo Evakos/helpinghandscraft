@@ -11,11 +11,11 @@
   text-align: center;
   padding: 5rem 1rem;
   color: #5b5d8c;
-  font-size: 0.95rem;
+  font-size: 1.06rem;
 }
 
 .product-detail-container {
-  max-width: 1200px;
+  max-width: 75rem;
   margin: 0 auto;
 }
 
@@ -31,7 +31,7 @@
   color: #3b3c6a;
   text-decoration: none;
   font-family: 'Lato', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 700;
   transition: background 0.2s ease;
 }
@@ -147,7 +147,7 @@
 
 .product-short-desc {
   color: #5b5d8c;
-  font-size: 0.95rem;
+  font-size: 1.06rem;
   line-height: 1.7;
 }
 
@@ -156,13 +156,13 @@
   border-radius: 10px;
   padding: 1.1rem 1.25rem;
   color: #5b5d8c;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   line-height: 1.75;
 }
 
 .product-description h3 {
   font-family: 'Lato', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -180,7 +180,7 @@
   border: 2px solid #3b3c6a;
   border-radius: 999px;
   font-family: 'Lato', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: #3b3c6a;
 }
@@ -230,7 +230,7 @@
   padding: 0.7rem 0.4rem;
   font-family: 'Lato', sans-serif;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.1rem;
   min-width: 36px;
   text-align: center;
   color: #3b3c6a;
@@ -249,7 +249,7 @@
   border-radius: 10px;
   box-shadow: 4px 4px 0 #3b3c6a;
   font-family: 'Lato', sans-serif;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
@@ -276,7 +276,7 @@
   gap: 0.6rem;
   margin: 0;
   color: #5b5d8c;
-  font-size: 0.85rem;
+  font-size: 0.97rem;
 }
 
 .product-delivery svg {
@@ -299,7 +299,7 @@
   color: #3b3c6a;
   text-decoration: none;
   font-family: 'Lato', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   font-weight: 700;
   transition: background 0.2s ease;
 }

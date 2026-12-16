@@ -83,7 +83,7 @@ foreach ($plan['items'] as $it) {
 	$id = 0;
 	if ($it['ean'] && isset($byEan[$it['ean']])) $id = $byEan[$it['ean']];
 	if (!$id && $it['code'] !== '' && isset($byCode[hhc_norm($it['code'])])) $id = $byCode[hhc_norm($it['code'])];
-	if (!$id && ($d = hhc_digits($it['code'])) && isset($byDigits[$d]) && $byDigits[$d] > 0) $id = $byDigits[$d];
+	if (!$id && empty($it['no_digits']) && ($d = hhc_digits($it['code'])) && isset($byDigits[$d]) && $byDigits[$d] > 0) $id = $byDigits[$d];
 
 	if ($id) {
 		$seen[$id] = true;
@@ -105,7 +105,7 @@ foreach ($plan['items'] as $it) {
 		}
 		$counts['update']++;
 		$rows[] = ['action' => 'update', 'code' => $it['code'], 'id' => $id, 'name' => $p->get_name(), 'old_price' => $old, 'new_price' => $it['price'], 'note' => implode('; ', $notes)];
-	} else {
+	} elseif (empty($plan['no_new'])) {
 		$counts['create']++; $note = $it['warn'];
 		if ($apply) {
 			$p = new WC_Product_Simple();

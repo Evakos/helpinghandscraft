@@ -6,7 +6,7 @@
 }
 
 .footer-container {
-  max-width: 1200px;
+  max-width: 75rem;
   margin: 0 auto;
   padding: 3.5rem 2rem 0;
   display: grid;
@@ -23,14 +23,14 @@
 }
 
 .footer-brand p {
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   line-height: 1.7;
   max-width: 320px;
 }
 
 .footer-section h4 {
   font-family: 'Lato', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -42,7 +42,7 @@
   display: block;
   color: #c9dde3;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   margin-bottom: 0.6rem;
   transition: color 0.3s ease;
 }
@@ -56,7 +56,7 @@
   margin-top: 3rem;
   padding: 1.5rem 2rem;
   border-top: 1px solid rgba(207, 228, 233, 0.1);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: #90c4cf;
   letter-spacing: 0.05em;
 }

@@ -16,7 +16,7 @@
 
 .cart-hero-label {
   font-family: 'Lato', sans-serif;
-  font-size: 0.65rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -35,7 +35,7 @@
 
 /* ─── Empty ─── */
 .cart-empty {
-  max-width: 460px;
+  max-width: 28.75rem;
   margin: 4rem auto 0;
   padding: 2.5rem 1.5rem;
   text-align: center;
@@ -68,13 +68,13 @@
 
 .cart-empty p {
   color: #5b5d8c;
-  font-size: 0.95rem;
+  font-size: 1.06rem;
   margin: 0 0 1.5rem;
 }
 
 /* ─── Layout ─── */
 .cart-container {
-  max-width: 1100px;
+  max-width: 68.75rem;
   margin: 2.5rem auto 0;
   padding: 0 2rem;
   display: grid;
@@ -140,7 +140,7 @@
 .cart-item-price {
   margin: 0;
   color: #5b5d8c;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
 }
 
 .cart-item-quantity {
@@ -174,7 +174,7 @@
   padding: 0.45rem 0.2rem;
   text-align: center;
   font-family: 'Lato', sans-serif;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: #3b3c6a;
 }
@@ -230,7 +230,7 @@
   border-top: 2px solid #3b3c6a;
   border-bottom: 2px solid #3b3c6a;
   font-family: 'Lato', sans-serif;
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #3b3c6a;
 }
@@ -245,7 +245,7 @@
   gap: 0.55rem;
   margin: 0;
   color: #5b5d8c;
-  font-size: 0.85rem;
+  font-size: 0.97rem;
 }
 
 .cart-delivery svg {
@@ -266,7 +266,7 @@
   box-shadow: 4px 4px 0 #3b3c6a;
   text-decoration: none;
   font-family: 'Lato', sans-serif;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   font-weight: 700;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
 }
@@ -290,7 +290,7 @@
   color: #3b3c6a;
   text-decoration: none;
   font-family: 'Lato', sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 

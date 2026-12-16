@@ -26,7 +26,7 @@
 }
 
 .coming-soon__tagline {
-  font-size: 0.65rem;
+  font-size: 0.74rem;
   font-weight: 400;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -72,7 +72,7 @@
   border: 1px solid #dbe8ec;
   background: #ffffff;
   font-family: 'Lato', sans-serif;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   color: #3b3c6a;
   outline: none;
   transition: border-color 0.3s ease;
@@ -93,7 +93,7 @@
   color: #f8fbfc;
   border: none;
   font-family: 'Lato', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 400;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -111,7 +111,7 @@
 }
 
 .coming-soon__message {
-  font-size: 0.85rem;
+  font-size: 0.97rem;
   margin-top: 0.5rem;
   line-height: 1.5;
 }
@@ -126,7 +126,7 @@
 
 .coming-soon__footer {
   margin-top: 3rem;
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   color: #8c90b4;
   letter-spacing: 0.1em;
 }

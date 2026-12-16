@@ -122,6 +122,13 @@ def build_items(header, rows, cols, cfg):
             'stock': stock_status(get(r, 'stock')), 'category': cfg['category_map'].get(cat, cat),
             'brand': get(r, 'brand'), 'images': imgs[:cfg['max_images_per_product']], 'warn': warn,
         })
+    # West Design (and others) reuse the same number across brands (DOA 101110 vs PMA 101110), so a
+    # number-only match is only safe when the number is unique in the file.
+    import collections, re as _re
+    dig = collections.Counter(_re.sub(r'\D', '', str(it.get('code') or '')) for it in items)
+    for it in items:
+        d = _re.sub(r'\D', '', str(it.get('code') or ''))
+        it['no_digits'] = len(d) >= 5 and dig[d] > 1
     return items, skipped
 
 
@@ -148,6 +155,7 @@ def main():
     ap.add_argument('--undo', help='a runs/*-backup.json file: put the shop back as it was before that apply')
     ap.add_argument('--scope', help='CSV of shop codes this supplier should cover (first column)')
     ap.add_argument('--apply', action='store_true', help='write the changes (default is a dry run)')
+    ap.add_argument('--no-new', action='store_true', help='only update products already in the shop, create nothing')
     ap.add_argument('--no-draft-missing', action='store_true', help='do not draft products missing from the file')
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(HERE, 'config.json')))
@@ -174,7 +182,7 @@ def main():
 
     plan = {'supplier': a.supplier, 'apply': a.apply, 'items': items, 'scope': scope,
             'draft_missing': not a.no_draft_missing, 'publish_matched': cfg['publish_matched'],
-            'create_new_as': cfg['create_new_as']}
+            'create_new_as': cfg['create_new_as'], 'no_new': a.no_new}
     res = run_remote(plan, cfg)
 
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
