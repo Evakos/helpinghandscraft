@@ -30,8 +30,9 @@ export const About = () => (
 
 export const Delivery = () => (
   <InfoPage icon={Truck} tint="sky" label="Delivery" title="Free UK delivery">
-    <p>We offer free delivery to the UK on orders over £30.</p>
-    <p>More delivery details will be added here when the shop reopens.</p>
+    <p><strong>Orders over £30:</strong> free delivery anywhere in the UK.</p>
+    <p><strong>Orders under £30:</strong> £3.95 UK delivery.</p>
+    <p>Dispatch times will be added here when the shop reopens.</p>
     <Link to="/shop" className="btn btn--solid">Browse the shop</Link>
   </InfoPage>
 );
