@@ -155,3 +155,13 @@
 @media (hover: none) and (max-width: 520px) {
   .product-card:hover { box-shadow: 3px 3px 0 #3b3c6a; }
 }
+
+/* Already in the basket: a calm outlined button that links to the basket. */
+.add-to-cart-btn--added,
+.add-to-cart-btn--added:hover {
+  background: #ffffff;
+  color: #3f8f6b;
+  text-decoration: none;
+}
+.add-to-cart-btn--added:hover { background: #eef7f2; }
+.add-to-cart-btn:disabled { opacity: 0.75; cursor: default; }

@@ -314,3 +314,14 @@
   .product-gallery { position: static; }
   .product-info { padding: 1.4rem; }
 }
+
+.pd-in-basket {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  color: #3f8f6b;
+  font-weight: 700;
+}
+.pd-in-basket a { color: #3b3c6a; text-decoration: underline; text-underline-offset: 3px; }

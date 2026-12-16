@@ -1,11 +1,22 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import ProductImage from './ProductImage';
 import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
-  const { addToCart } = useCart();
+  const { addToCart, inCart } = useCart();
+  const inBasket = inCart(product.id) > 0;
+  const [adding, setAdding] = useState(false);
+
+  // Show "Adding…" until the basket confirms the item (or give up after a few seconds).
+  useEffect(() => {
+    if (!adding) return undefined;
+    if (inBasket) { setAdding(false); return undefined; }
+    const t = setTimeout(() => setAdding(false), 6000);
+    return () => clearTimeout(t);
+  }, [adding, inBasket]);
   
   const price = parseFloat(product.price).toFixed(2);
 
@@ -21,13 +32,21 @@ const ProductCard = ({ product }) => {
         </Link>
         <p className="product-card-price">£{price}</p>
         {product.in_stock ? (
-          <button
-            className="add-to-cart-btn"
-            onClick={() => addToCart(product.id)}
-          >
-            <ShoppingBag size={16} />
-            Add to cart
-          </button>
+          inBasket ? (
+            <Link to="/cart" className="add-to-cart-btn add-to-cart-btn--added">
+              <Check size={16} />
+              In your basket
+            </Link>
+          ) : (
+            <button
+              className="add-to-cart-btn"
+              onClick={() => { setAdding(true); addToCart(product.id); }}
+              disabled={adding}
+            >
+              <ShoppingBag size={16} />
+              {adding ? 'Adding…' : 'Add to basket'}
+            </button>
+          )
         ) : (
           <p className="product-card-out">Out of stock</p>
         )}

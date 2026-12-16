@@ -9,7 +9,7 @@ import usePageMeta, { plainText } from '../usePageMeta';
 
 const ProductDetail = () => {
   const { slug } = useParams();
-  const { addToCart } = useCart();
+  const { addToCart, inCart } = useCart();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -132,6 +132,7 @@ const ProductDetail = () => {
             )}
 
             {product.stock_status === 'instock' && (
+              <>
               <div className="add-to-cart-section">
                 <div className="quantity-control">
                   <button
@@ -154,9 +155,15 @@ const ProductDetail = () => {
                   className={`pd-add-btn ${addedToCart ? 'added' : ''}`}
                   onClick={handleAddToCart}
                 >
-                  {addedToCart ? <><Check size={18} /> Added</> : <><ShoppingBag size={18} /> Add to cart</>}
+                  {addedToCart ? <><Check size={18} /> Added</> : <><ShoppingBag size={18} /> Add to basket</>}
                 </button>
               </div>
+              {inCart(product.id) > 0 && (
+                <p className="pd-in-basket">
+                  <Check size={16} /> {inCart(product.id)} in your basket · <Link to="/cart">View basket</Link>
+                </p>
+              )}
+              </>
             )}
 
             <p className="product-delivery"><Truck size={18} /> Free UK delivery on orders over £30</p>

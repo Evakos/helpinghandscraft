@@ -133,6 +133,7 @@ export const CartProvider = ({ children }) => {
     updateQuantity,
     clearCart,
     refreshCart: fetchCart,
+    inCart: (productId) => items.filter((it) => it.id === productId).reduce((n, it) => n + it.quantity, 0),
     cart,
     applyCart,
     storePost,
