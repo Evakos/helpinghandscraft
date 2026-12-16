@@ -286,7 +286,7 @@ const Home = () => {
                 const Icon = launchIcon(cat.slug) || CATEGORY_ICONS[i % CATEGORY_ICONS.length];
                 return (
                   <Link key={cat.id} to={`/shop?category=${cat.id}`} className={`category-card category-card--${CATEGORY_TINTS[i % CATEGORY_TINTS.length]}`}>
-                    <span className="category-card-icon"><Icon size={22} strokeWidth={1.6} /></span>
+                    <span className="category-card-icon" aria-hidden="true"><Icon size={92} strokeWidth={1.5} /></span>
                     <span className="category-text">
                       <span className="category-name">{cat.name}</span>
                       <span className="category-count">{cat.count} {cat.count === 1 ? 'product' : 'products'}</span>
