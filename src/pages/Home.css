@@ -404,7 +404,7 @@
   transform: rotate(-10deg);
   transition: transform 0.2s ease;
 }
-.category-card:hover .category-card-icon svg { transform: rotate(-4deg) scale(1.06); }
+.category-card:hover .category-card-icon svg { transform: rotate(6deg); }
 
 .category-name {
   font-family: 'Cormorant Garamond', Georgia, serif;
