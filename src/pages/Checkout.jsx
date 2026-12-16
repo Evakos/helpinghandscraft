@@ -1,8 +1,8 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
-import { ArrowLeft, Lock } from 'lucide-react';
+import { ArrowLeft, Lock, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { WC_DOMAIN, formatPrice } from '../api/woocommerce';
 import usePageMeta from '../usePageMeta';
@@ -59,6 +59,9 @@ const CheckoutForm = () => {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [updatingDelivery, setUpdatingDelivery] = useState(false);
+  const [step, setStep] = useState(1);
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const formRef = useRef(null);
 
   const totals = cart.totals;
   const minor = totals.currency_minor_unit ?? 2;
@@ -114,8 +117,20 @@ const CheckoutForm = () => {
     navigate(`/order-received?order=${orderId}&key=${encodeURIComponent(orderKey)}`, { replace: true });
   };
 
+  const goTo = (n) => {
+    setStep(n);
+    setError('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const onSubmit = async (e) => {
     e.preventDefault();
+    if (step === 1) {
+      if (!formRef.current.reportValidity()) return;
+      await updateDelivery();
+      goTo(2);
+      return;
+    }
     if (!stripe || !elements || busy) return;
     setError('');
     setBusy(true);
@@ -182,54 +197,14 @@ const CheckoutForm = () => {
     }
   };
 
-  return (
-    <form className="co-layout" onSubmit={onSubmit} noValidate={false}>
-      <div className="co-main">
-        <section className="co-card">
-          <h2>Contact</h2>
-          <div className="co-grid">
-            <Field label="Email" name="email" type="email" value={form.email} onChange={onChange} autoComplete="email" wide />
-            <Field label="Phone" name="phone" type="tel" value={form.phone} onChange={onChange} autoComplete="tel" required={false} wide />
-          </div>
-          <p className="co-hint">We'll send your order confirmation to this email.</p>
-        </section>
-
-        <section className="co-card">
-          <h2>Delivery address</h2>
-          <div className="co-grid">
-            <Field label="First name" name="first_name" value={form.first_name} onChange={onChange} autoComplete="given-name" />
-            <Field label="Last name" name="last_name" value={form.last_name} onChange={onChange} autoComplete="family-name" />
-            <Field label="Address" name="address_1" value={form.address_1} onChange={onChange} autoComplete="address-line1" wide />
-            <Field label="Flat, suite or building" name="address_2" value={form.address_2} onChange={onChange} autoComplete="address-line2" required={false} wide />
-            <Field label="Town or city" name="city" value={form.city} onChange={onChange} onBlur={updateDelivery} autoComplete="address-level2" />
-            <Field label="Postcode" name="postcode" value={form.postcode} onChange={onChange} onBlur={updateDelivery} autoComplete="postal-code" />
-          </div>
-          <p className="co-hint">We deliver to UK addresses only.</p>
-        </section>
-
-        {rates.length > 1 && (
-          <section className="co-card">
-            <h2>Delivery</h2>
-            <div className="co-rates">
-              {rates.map((r) => (
-                <label key={r.rate_id} className={`co-rate${r.selected ? ' is-selected' : ''}`}>
-                  <input type="radio" name="rate" checked={r.selected} onChange={() => chooseRate(r.rate_id)} disabled={updatingDelivery} />
-                  <span>{r.name}</span>
-                  <strong>{Number(r.price) === 0 ? 'Free' : money(r.price)}</strong>
-                </label>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section className="co-card">
-          <h2>Payment</h2>
-          <PaymentElement options={{ layout: 'tabs', fields: { billingDetails: { email: 'never', phone: 'never', name: 'auto', address: 'never' } } }} />
-          <p className="co-hint co-secure"><Lock size={14} /> Payments are processed securely by Stripe. We never see your full card number.</p>
-        </section>
-      </div>
-
-      <aside className="co-summary co-card">
+  const a = address();
+  const summary = (
+    <aside className={`co-summary co-card${summaryOpen ? ' is-open' : ''}`}>
+      <button type="button" className="co-summary-toggle" onClick={() => setSummaryOpen((o) => !o)} aria-expanded={summaryOpen}>
+        <span>Order summary <ChevronDown size={16} /></span>
+        <strong>{money(totals.total_price)}</strong>
+      </button>
+      <div className="co-summary-body">
         <h2>Your order</h2>
         <ul className="co-items">
           {cart.items.map((it) => (
@@ -250,17 +225,105 @@ const CheckoutForm = () => {
         </div>
         {Number(totals.total_tax || 0) > 0 && <div className="co-line"><span>VAT</span><span>{money(totals.total_tax)}</span></div>}
         <div className="co-line co-total"><span>Total</span><span>{money(totals.total_price)}</span></div>
+      </div>
+    </aside>
+  );
 
-        {error && <p className="co-error" role="alert">{error}</p>}
+  return (
+    <>
+      <ol className="co-steps" aria-label="Checkout progress">
+        <li className="is-done"><Link to="/cart">Basket</Link></li>
+        <li className={step === 1 ? 'is-current' : 'is-done'}>
+          {step === 2 ? <button type="button" onClick={() => goTo(1)}>Details</button> : <span>Details</span>}
+        </li>
+        <li className={step === 2 ? 'is-current' : ''}><span>Payment</span></li>
+      </ol>
 
-        <button type="submit" className="co-pay" disabled={!stripe || busy || updatingDelivery}>
-          {busy ? 'Placing your order…' : `Pay ${money(totals.total_price)}`}
-        </button>
-        <p className="co-terms">
-          By placing your order you agree to our <Link to="/terms">terms of sale</Link>. See our <Link to="/returns">returns</Link> and <Link to="/privacy">privacy</Link> policies.
-        </p>
-      </aside>
-    </form>
+      <form ref={formRef} className="co-layout" onSubmit={onSubmit}>
+        {summary}
+        <div className="co-main">
+          {step === 1 && (
+            <>
+              <section className="co-card">
+                <h2>Contact</h2>
+                <div className="co-grid">
+                  <Field label="Email" name="email" type="email" value={form.email} onChange={onChange} autoComplete="email" wide />
+                  <Field label="Phone" name="phone" type="tel" value={form.phone} onChange={onChange} autoComplete="tel" required={false} wide />
+                </div>
+                <p className="co-hint">We'll send your order confirmation to this email.</p>
+              </section>
+
+              <section className="co-card">
+                <h2>Delivery address</h2>
+                <div className="co-grid">
+                  <Field label="First name" name="first_name" value={form.first_name} onChange={onChange} autoComplete="given-name" />
+                  <Field label="Last name" name="last_name" value={form.last_name} onChange={onChange} autoComplete="family-name" />
+                  <Field label="Address" name="address_1" value={form.address_1} onChange={onChange} autoComplete="address-line1" wide />
+                  <Field label="Flat, suite or building" name="address_2" value={form.address_2} onChange={onChange} autoComplete="address-line2" required={false} wide />
+                  <Field label="Town or city" name="city" value={form.city} onChange={onChange} autoComplete="address-level2" />
+                  <Field label="Postcode" name="postcode" value={form.postcode} onChange={onChange} onBlur={updateDelivery} autoComplete="postal-code" />
+                </div>
+                <p className="co-hint">We deliver to UK addresses only.</p>
+              </section>
+
+              <button type="submit" className="co-pay" disabled={updatingDelivery}>Continue to payment</button>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <section className="co-card co-review">
+                <div className="co-review-row">
+                  <span className="co-review-label">Contact</span>
+                  <span className="co-review-value">{form.email}{form.phone ? `, ${form.phone}` : ''}</span>
+                  <button type="button" onClick={() => goTo(1)}>Change</button>
+                </div>
+                <div className="co-review-row">
+                  <span className="co-review-label">Deliver to</span>
+                  <span className="co-review-value">
+                    {a.first_name} {a.last_name}, {a.address_1}{a.address_2 ? `, ${a.address_2}` : ''}, {a.city} {a.postcode}
+                  </span>
+                  <button type="button" onClick={() => goTo(1)}>Change</button>
+                </div>
+                {rates.length > 1 ? (
+                  <div className="co-rates">
+                    {rates.map((r) => (
+                      <label key={r.rate_id} className={`co-rate${r.selected ? ' is-selected' : ''}`}>
+                        <input type="radio" name="rate" checked={r.selected} onChange={() => chooseRate(r.rate_id)} disabled={updatingDelivery} />
+                        <span>{r.name}</span>
+                        <strong>{Number(r.price) === 0 ? 'Free' : money(r.price)}</strong>
+                      </label>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="co-review-row">
+                    <span className="co-review-label">Delivery</span>
+                    <span className="co-review-value">
+                      {rates[0] ? `${rates[0].name}, ${Number(rates[0].price) === 0 ? 'free' : money(rates[0].price)}` : 'UK delivery'}
+                    </span>
+                  </div>
+                )}
+              </section>
+
+              <section className="co-card">
+                <h2>Payment</h2>
+                <PaymentElement options={{ layout: 'tabs', fields: { billingDetails: { email: 'never', phone: 'never', name: 'auto', address: 'never' } } }} />
+                <p className="co-hint co-secure"><Lock size={14} /> Payments are processed securely by Stripe. We never see your full card number.</p>
+              </section>
+
+              {error && <p className="co-error" role="alert">{error}</p>}
+
+              <button type="submit" className="co-pay" disabled={!stripe || busy || updatingDelivery}>
+                {busy ? 'Placing your order…' : `Pay ${money(totals.total_price)}`}
+              </button>
+              <p className="co-terms">
+                By placing your order you agree to our <Link to="/terms">terms of sale</Link>. See our <Link to="/returns">returns</Link> and <Link to="/privacy">privacy</Link> policies.
+              </p>
+            </>
+          )}
+        </div>
+      </form>
+    </>
   );
 };
 

@@ -22,11 +22,13 @@
 .co-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 22rem;
+  grid-template-areas: 'main summary';
   gap: 2rem;
   align-items: start;
 }
 
 .co-main {
+  grid-area: main;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -114,6 +116,7 @@
 .co-rate input { accent-color: #3b3c6a; }
 
 .co-summary {
+  grid-area: summary;
   position: sticky;
   top: 6.5rem;
 }
@@ -201,7 +204,6 @@
 
 .co-pay {
   width: 100%;
-  margin-top: 1.25rem;
   padding: 0.95rem 1rem;
   border: 2px solid #3b3c6a;
   border-radius: var(--radius-sm);
@@ -253,12 +255,78 @@
 .co-thanks .cart-btn { margin-top: 1.5rem; display: inline-flex; }
 
 @media (max-width: 860px) {
-  .co-layout { grid-template-columns: 1fr; }
-  .co-summary { position: static; }
+  .co-layout { grid-template-columns: 1fr; grid-template-areas: 'summary' 'main'; gap: 1.25rem; }
+  .co-summary { position: static; padding: 0; overflow: hidden; }
+  .co-summary-toggle { display: flex; }
+  .co-summary-body { display: none; padding: 0 1.15rem 1.15rem; }
+  .co-summary.is-open .co-summary-body { display: block; }
+  .co-summary.is-open .co-summary-toggle svg { transform: rotate(180deg); }
+  .co-summary-body h2 { display: none; }
   .co-page { padding: 1.5rem 1rem 4rem; }
 }
 
 @media (max-width: 520px) {
   .co-grid { grid-template-columns: 1fr; }
   .co-card { padding: 1.15rem; box-shadow: 3px 3px 0 #3b3c6a; }
+}
+
+/* Progress: Basket > Details > Payment */
+.co-steps {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -0.75rem 0 1.75rem;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(59, 60, 106, 0.45);
+}
+
+.co-steps li { display: flex; align-items: center; gap: 0.5rem; }
+.co-steps li + li::before { content: '›'; color: rgba(59, 60, 106, 0.35); font-weight: 400; }
+.co-steps li.is-done, .co-steps li.is-done a, .co-steps li.is-done button { color: #5b5d8c; }
+.co-steps li.is-current { color: #3b3c6a; }
+.co-steps li.is-current span { border-bottom: 2px solid #d0468a; padding-bottom: 2px; }
+.co-steps a, .co-steps button { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Mobile order summary bar (hidden on desktop, where the summary is a sidebar) */
+.co-summary-toggle {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.15rem;
+  background: #f8fbfc;
+  border: 0;
+  color: #3b3c6a;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.co-summary-toggle span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.co-summary-toggle svg { transition: transform 0.2s ease; }
+
+/* Step 2 review of contact and address */
+.co-review { display: flex; flex-direction: column; gap: 0.15rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+
+.co-review-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  font-size: 0.95rem;
+}
+
+.co-review-row + .co-review-row, .co-review .co-rates { border-top: 1px solid rgba(59, 60, 106, 0.12); }
+.co-review .co-rates { padding-top: 0.8rem; margin-top: 0.2rem; }
+.co-review-label { width: 6.5rem; flex-shrink: 0; color: #5b5d8c; }
+.co-review-value { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.co-review-row button { background: none; border: 0; padding: 0; color: #d0468a; font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+@media (max-width: 520px) {
+  .co-review-row { flex-wrap: wrap; gap: 0.2rem 1rem; }
+  .co-review-label { width: auto; }
+  .co-review-value { flex-basis: 100%; order: 3; }
+  .co-review-row button { margin-left: auto; }
 }
