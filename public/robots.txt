@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /cart
 Disallow: /account
+
+Sitemap: https://helpinghandscraft.co.uk/sitemap.xml

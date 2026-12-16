@@ -5,6 +5,7 @@ import { getProductBySlug } from '../api/woocommerce';
 import { useCart } from '../context/CartContext';
 import ProductImage from '../components/ProductImage';
 import './ProductDetail.css';
+import usePageMeta, { plainText } from '../usePageMeta';
 
 const ProductDetail = () => {
   const { slug } = useParams();
@@ -15,6 +16,11 @@ const ProductDetail = () => {
   const [quantity, setQuantity] = useState(1);
   const [addedToCart, setAddedToCart] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
+  usePageMeta(product ? {
+    title: product.name,
+    description: plainText(product.short_description || product.description) || `${product.name} from Helping Hands Craft. Free UK delivery on orders over £30.`,
+    path: `/product/${slug}`,
+  } : { path: `/product/${slug}` });
 
   useEffect(() => {
     const fetchProduct = async () => {

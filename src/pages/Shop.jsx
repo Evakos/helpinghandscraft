@@ -4,6 +4,7 @@ import { SlidersHorizontal, X } from 'lucide-react';
 import { getProductsPage, getCategories, getBrands } from '../api/woocommerce';
 import ProductCard from '../components/ProductCard';
 import './Shop.css';
+import usePageMeta from '../usePageMeta';
 
 // Price bands in pence (the WooCommerce Store API takes prices in the smallest currency unit).
 const PRICE_BANDS = [
@@ -40,6 +41,14 @@ const Shop = () => {
   const inStockOnly = searchParams.get('instock') === '1';
   const sortId = searchParams.get('sort') || '';
   const searchQuery = searchParams.get('search') || '';
+  const singleCat = selectedCats.length === 1 ? categories.find((c) => c.id.toString() === selectedCats[0]) : null;
+  usePageMeta(
+    searchQuery
+      ? { title: `Search results for "${searchQuery}"`, path: '/shop', noindex: true }
+      : singleCat
+        ? { title: `${singleCat.name} | Art & craft supplies`, description: `Shop ${singleCat.name.toLowerCase()} from brands makers trust. Free UK delivery on orders over £30.`, path: `/shop?category=${singleCat.id}` }
+        : { title: 'Shop all art and craft supplies', description: 'Browse paints, pencils, markers, paper, wooden blanks and craft kits from Faber-Castell, Copic, Marabu and more. Free UK delivery over £30.', path: '/shop' }
+  );
   const catKey = selectedCats.join(',');
 
   useEffect(() => {

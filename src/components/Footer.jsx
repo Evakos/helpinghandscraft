@@ -17,7 +17,10 @@ const Footer = () => {
         <div className="footer-section">
           <h4>Help</h4>
           <a href="/delivery">Delivery</a>
+          <a href="/returns">Returns</a>
           <a href="/contact">Contact</a>
+          <a href="/terms">Terms of sale</a>
+          <a href="/privacy">Privacy and cookies</a>
         </div>
         <div className="footer-section">
           <Newsletter />

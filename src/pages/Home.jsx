@@ -18,6 +18,7 @@ import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles,
 import { getProducts, getCategories, getProductsByTag } from '../api/woocommerce';
 import ProductCard from '../components/ProductCard';
 import SkeletonCard from '../components/SkeletonCard';
+import usePageMeta from '../usePageMeta';
 import './Home.css';
 
 // Floating craft ideas, spaced round the ring of the sunburst. Angle is in degrees from 12 o'clock; see .float-tile in Home.css.
@@ -222,6 +223,7 @@ const launchIcon = (slug) => LAUNCH_CATEGORIES.find((c) => c.slug === slug)?.Ico
 const CATEGORY_TINTS = ['blush', 'sky', 'sage', 'butter', 'lilac', 'blush', 'sky', 'sage'];
 
 const Home = () => {
+  usePageMeta({ path: '/' });
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [british, setBritish] = useState([]);

@@ -3,6 +3,7 @@ import { Minus, Plus, X, ShoppingBag, ArrowRight, ArrowLeft, Truck } from 'lucid
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../api/woocommerce';
 import { FREE_DELIVERY_OVER, deliveryFor } from '../shipping';
+import usePageMeta from '../usePageMeta';
 import './Cart.css';
 
 // Cart items carry the backend permalink; keep shoppers on this site by using its slug.
@@ -12,6 +13,7 @@ const productPath = (item) => {
 };
 
 const Cart = () => {
+  usePageMeta({ title: 'Your basket', path: '/cart', noindex: true });
   const { items, subtotal, currency, loading, removeFromCart, updateQuantity, checkoutUrl } = useCart();
   const gbp = (n) => `${currency.symbol}${n.toFixed(2)}`;
   const delivery = deliveryFor(subtotal);
