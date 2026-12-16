@@ -382,17 +382,18 @@
   position: relative;
   overflow: hidden;
   background: var(--icon-bg, var(--ink));
-  color: #ffffff;
+  color: var(--icon-fg, #ffffff);
   border-right: 2px solid var(--ink);
   flex-shrink: 0;
 }
 
 /* A deeper version of each card's colour behind a white icon, so the icon stands out from the pastel card. */
-.category-card--blush { --icon-bg: #d0468a; }
-.category-card--sky { --icon-bg: #2b86a3; }
-.category-card--sage { --icon-bg: #3f8f6b; }
-.category-card--butter { --icon-bg: #a8730a; }
-.category-card--lilac { --icon-bg: #6c5fb8; }
+/* The icon takes the opposite colour on the colour wheel to its block: yellow on pink and violet, pink on teal and green, lilac on ochre. */
+.category-card--blush { --icon-bg: #d0468a; --icon-fg: #ffd866; }
+.category-card--sky { --icon-bg: #2b86a3; --icon-fg: #ffb3d1; }
+.category-card--sage { --icon-bg: #3f8f6b; --icon-fg: #ffb3d1; }
+.category-card--butter { --icon-bg: #a8730a; --icon-fg: #d4ceff; }
+.category-card--lilac { --icon-bg: #6c5fb8; --icon-fg: #ffd866; }
 /* The icon is drawn larger than its block and set off-centre, so it runs off the bottom and right edges and gets cropped. */
 .category-card-icon svg {
   position: absolute;
