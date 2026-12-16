@@ -102,7 +102,8 @@ const Navbar = () => {
         </button>
 
         <Link to="/" className="navbar-brand">
-          <img src={logo} alt="Helping Hands Craft" className="navbar-logo" />
+          <img src={logo} alt="" className="navbar-logo" />
+          <span className="navbar-wordmark">Helping Hands Craft</span>
         </Link>
 
         <div className="navbar-links">{items.slice(0, 6).map(renderLink)}</div>
