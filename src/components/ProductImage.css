@@ -15,3 +15,8 @@
   opacity: 0.9;
 }
 .product-image-placeholder svg { opacity: 0.55; }
+
+.product-image-placeholder--compact {
+  min-height: 0;
+  border-radius: inherit;
+}

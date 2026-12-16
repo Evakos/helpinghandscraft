@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
 import { WC_STORE, formatPrice, decodeEntities } from '../api/woocommerce';
 import usePageMeta from '../usePageMeta';
+import ProductImage from '../components/ProductImage';
 import './Checkout.css';
 
 // Thank-you page. Reads the order back from the Store API, which needs the order key and billing email.
@@ -40,7 +41,7 @@ const OrderReceived = () => {
               {order.items.map((it) => (
                 <li key={it.key || it.id}>
                   <span className="co-item-img">
-                    {it.images?.[0] && <img src={it.images[0].thumbnail || it.images[0].src} alt="" />}
+                    <ProductImage product={it} alt="" compact />
                     <em>{it.quantity}</em>
                   </span>
                   <span className="co-item-name">{decodeEntities(it.name)}</span>

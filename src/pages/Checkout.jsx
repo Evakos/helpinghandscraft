@@ -6,6 +6,7 @@ import { ArrowLeft, Lock, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { WC_DOMAIN, formatPrice } from '../api/woocommerce';
 import usePageMeta from '../usePageMeta';
+import ProductImage from '../components/ProductImage';
 import './Checkout.css';
 
 // Our own checkout. The order is placed through the WooCommerce Store API (/checkout) and paid with the
@@ -210,7 +211,7 @@ const CheckoutForm = () => {
           {cart.items.map((it) => (
             <li key={it.key}>
               <span className="co-item-img">
-                {it.images?.[0] && <img src={it.images[0].thumbnail || it.images[0].src} alt="" />}
+                <ProductImage product={it} alt="" compact />
                 <em>{it.quantity}</em>
               </span>
               <span className="co-item-name">{it.name}</span>

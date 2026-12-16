@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import { formatPrice } from '../api/woocommerce';
 import { FREE_DELIVERY_OVER, deliveryFor } from '../shipping';
 import usePageMeta from '../usePageMeta';
+import ProductImage from '../components/ProductImage';
 import './Cart.css';
 import './Checkout.css';
 
@@ -58,7 +59,7 @@ const Cart = () => {
             {items.map(item => (
               <div key={item.key} className="cart-item">
                 <Link to={productPath(item)} className="cart-item-image">
-                  <img src={item.images?.[0]?.thumbnail || item.images?.[0]?.src} alt={item.name} />
+                  <ProductImage product={item} alt={item.name} compact />
                 </Link>
                 <div className="cart-item-info">
                   <Link to={productPath(item)} className="cart-item-name">
