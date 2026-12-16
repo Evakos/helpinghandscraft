@@ -364,6 +364,7 @@ const Home = () => {
             <li key={b.name}><img src={b.src} alt={b.name} style={{ height: b.h }} loading="lazy" /></li>
           ))}
         </ul>
+        <p className="brand-note">Alongside the big brands, we like to support British makers, and we're always looking for British-made supplies to add to the shop.</p>
       </section>
 
       {/* ─── Get making: video ─── */}

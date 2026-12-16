@@ -459,6 +459,16 @@
   border-top: 1px solid rgba(59, 60, 106, 0.1);
 }
 
+.brand-note {
+  max-width: 40rem;
+  margin: 1.75rem auto 0;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 .brand-row img {
   display: block;
   width: auto;
