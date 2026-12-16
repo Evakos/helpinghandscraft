@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
@@ -9,14 +9,12 @@ const ProductCard = ({ product }) => {
   const { addToCart, inCart } = useCart();
   const inBasket = inCart(product.id) > 0;
   const [adding, setAdding] = useState(false);
-
-  // Show "Adding…" until the basket confirms the item (or give up after a few seconds).
-  useEffect(() => {
-    if (!adding) return undefined;
-    if (inBasket) { setAdding(false); return undefined; }
-    const t = setTimeout(() => setAdding(false), 6000);
-    return () => clearTimeout(t);
-  }, [adding, inBasket]);
+  // "Adding…" shows from the click until the basket confirms the item (or for 6 seconds at most).
+  const onAdd = () => {
+    setAdding(true);
+    addToCart(product.id);
+    setTimeout(() => setAdding(false), 6000);
+  };
   
   const price = parseFloat(product.price).toFixed(2);
 
@@ -40,7 +38,7 @@ const ProductCard = ({ product }) => {
           ) : (
             <button
               className="add-to-cart-btn"
-              onClick={() => { setAdding(true); addToCart(product.id); }}
+              onClick={onAdd}
               disabled={adding}
             >
               <ShoppingBag size={16} />
