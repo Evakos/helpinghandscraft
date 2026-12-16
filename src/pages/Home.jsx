@@ -202,13 +202,13 @@ const CATEGORY_TINTS = ['blush', 'sky', 'sage', 'butter', 'lilac', 'blush', 'sky
 
 // Homepage video of someone crafting. Leave HOME_VIDEO empty to show the placeholder frame; set it to an .mp4 path (and
 // HOME_VIDEO_POSTER to a still) once the footage exists. It plays muted and looped, like a moving photo.
-const HOME_VIDEO = '';
-const HOME_VIDEO_POSTER = '';
+const HOME_VIDEO = '/video/hands-painting.mp4';
+const HOME_VIDEO_POSTER = '/video/hands-painting.jpg';
 
 const HomeVideo = () => (
   <figure className="home-video">
     {HOME_VIDEO ? (
-      <video src={HOME_VIDEO} poster={HOME_VIDEO_POSTER || undefined} autoPlay muted loop playsInline preload="metadata" aria-label="Hands crafting with supplies from our shop" />
+      <video src={HOME_VIDEO} poster={HOME_VIDEO_POSTER || undefined} autoPlay muted loop playsInline preload="metadata" aria-label="Hands painting with a brush" />
     ) : (
       <div className="home-video-placeholder" role="img" aria-label="Video placeholder: hands crafting">
         <span className="home-video-play"><Play size={26} strokeWidth={1.75} fill="currentColor" /></span>
