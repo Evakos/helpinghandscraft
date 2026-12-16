@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import heartHands from '../assets/heart-hands.png';
-import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote, Puzzle, Play, BadgeCheck } from 'lucide-react';
+import { Scissors, Paintbrush, Ruler, Pencil, Palette, Flower2, Heart, Sparkles, Truck, Gem, ArrowRight, Gift, Shapes, Stamp, StickyNote, Puzzle, BadgeCheck } from 'lucide-react';
 import { getProducts, getCategories } from '../api/woocommerce';
 import ProductCard from '../components/ProductCard';
 import SkeletonCard from '../components/SkeletonCard';
@@ -66,7 +66,7 @@ const TearFilters = () => (
   </svg>
 );
 
-const Hero = ({ children }) => {
+const SunWheel = ({ children }) => {
   const sunRef = useRef(null);
   const tileRefs = useRef([]);
   // Which icon and colour each tile shows. Each time a ray of the wheel crosses a tile, it moves on to the next
@@ -131,26 +131,7 @@ const Hero = ({ children }) => {
   }, []);
 
   return (
-  <section className="hero">
-    <TearFilters />
-    <div className="hero-inner">
-      <div className="hero-copy">
-        <span className="hero-pill"><Heart size={12} strokeWidth={2} fill="#d0468a" color="#d0468a" /> Art &amp; craft supplies, UK</span>
-        <h1>Art and craft supplies for every maker.</h1>
-        <p className="hero-lede">Paints, pencils, markers, paper, wooden blanks and craft kits from Faber-Castell, Copic, Marabu, Artiste and more, delivered across the UK.</p>
-        <div className="hero-actions">
-          <Link to="/shop" className="btn btn--solid">Browse the shop <ArrowRight size={16} strokeWidth={2} /></Link>
-          <a href="#categories" className="btn btn--outline">Shop by category</a>
-        </div>
-        <ul className="hero-points">
-          <li><Truck size={16} strokeWidth={1.75} /> Free UK delivery over £30</li>
-          <li><BadgeCheck size={16} strokeWidth={1.75} /> Brands makers trust</li>
-          <li><Heart size={16} strokeWidth={1.75} /> Handpicked with care</li>
-        </ul>
-        {children}
-      </div>
-
-      <div className="hero-visual" aria-hidden="true">
+    <div className="hero-visual" aria-hidden="true">
         <svg viewBox="-100 -100 200 200" className="sun">
           <g ref={sunRef} className="sun-spin">
             {SUN_RAYS.map((r, i) => (
@@ -173,11 +154,38 @@ const Hero = ({ children }) => {
             </span>
           );
         })}
-        <div className="hero-tag">
-          <strong>Free UK delivery</strong>
-          <span>on orders over £30</span>
-        </div>
+        {children}
       </div>
+  );
+};
+
+const Hero = ({ children }) => {
+  return (
+  <section className="hero">
+    <TearFilters />
+    <div className="hero-inner">
+      <div className="hero-copy">
+        <span className="hero-pill"><Heart size={12} strokeWidth={2} fill="#d0468a" color="#d0468a" /> Art &amp; craft supplies, UK</span>
+        <h1>Art and craft supplies for every maker.</h1>
+        <p className="hero-lede">Paints, pencils, markers, paper, wooden blanks and craft kits from <strong>Faber-Castell, Copic, Marabu, Artiste</strong> and more, delivered across the UK.</p>
+        <div className="hero-actions">
+          <Link to="/shop" className="btn btn--solid">Browse the shop <ArrowRight size={16} strokeWidth={2} /></Link>
+          <a href="#categories" className="btn btn--outline">Shop by category</a>
+        </div>
+        <ul className="hero-points">
+          <li><Truck size={16} strokeWidth={1.75} /> Free UK delivery over £30</li>
+          <li><BadgeCheck size={16} strokeWidth={1.75} /> Brands makers trust</li>
+          <li><Heart size={16} strokeWidth={1.75} /> Handpicked with care</li>
+        </ul>
+        {children}
+      </div>
+
+      <SunWheel>
+          <div className="hero-tag">
+            <strong>Free UK delivery</strong>
+            <span>on orders over £30</span>
+          </div>
+      </SunWheel>
     </div>
   </section>
   );
@@ -199,24 +207,6 @@ const LAUNCH_CATEGORIES = [
 ];
 const launchIcon = (slug) => LAUNCH_CATEGORIES.find((c) => c.slug === slug)?.Icon;
 const CATEGORY_TINTS = ['blush', 'sky', 'sage', 'butter', 'lilac', 'blush', 'sky', 'sage'];
-
-// Homepage video of someone crafting. Leave HOME_VIDEO empty to show the placeholder frame; set it to an .mp4 path (and
-// HOME_VIDEO_POSTER to a still) once the footage exists. It plays muted and looped, like a moving photo.
-const HOME_VIDEO = '/video/hands-painting.mp4';
-const HOME_VIDEO_POSTER = '/video/hands-painting.jpg';
-
-const HomeVideo = () => (
-  <figure className="home-video">
-    {HOME_VIDEO ? (
-      <video src={HOME_VIDEO} poster={HOME_VIDEO_POSTER || undefined} autoPlay muted loop playsInline preload="metadata" aria-label="Hands painting with a brush" />
-    ) : (
-      <div className="home-video-placeholder" role="img" aria-label="Video placeholder: hands crafting">
-        <span className="home-video-play"><Play size={26} strokeWidth={1.75} fill="currentColor" /></span>
-        <span className="home-video-note">Video placeholder: hands crafting</span>
-      </div>
-    )}
-  </figure>
-);
 
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
@@ -338,7 +328,7 @@ const Home = () => {
           <div className="why-card">
             <span className="why-icon why-icon--sky"><Truck size={20} strokeWidth={1.75} /></span>
             <h3>Free UK delivery</h3>
-            <p>Free delivery to the UK on orders over £30.</p>
+            <p>Free delivery to the UK on <strong>orders over £30</strong>.</p>
           </div>
         </div>
       </section>
@@ -355,10 +345,10 @@ const Home = () => {
               markers, acrylic, watercolour and screen printing paints, sketch and mixed media pads, wooden letters and shapes,
               and ready-to-go craft kits.
             </p>
-            <p>Every order over £30 ships free across the UK.</p>
+            <p><strong>Every order over £30 ships free across the UK.</strong></p>
             <Link to="/shop" className="btn btn--solid studio-cta">Shop all supplies <ArrowRight size={16} strokeWidth={2} /></Link>
           </div>
-          <HomeVideo />
+          <div className="studio-wheel"><SunWheel /></div>
         </div>
       </section>
 
